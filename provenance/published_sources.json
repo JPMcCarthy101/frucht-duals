@@ -1,0 +1,36 @@
+{
+  "retrieval_record": "The original source manifest is dated 2026-11-25. The A8 script was also present in the v5 support archive; its separate retrieval date was not recorded.",
+  "role": "Unmodified files from the companion repository of van Dobben de Bruyn, Roberson and Schmidt. The A7 identification is used as a published result. A8 also has a separate local subgroup-index proof.",
+  "files": [
+    {
+      "file": "A7_computation.g",
+      "sha256": "b72c543db0d652c353f49e735a5b10b51985582d8ed49f98f1e902952a646b41",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/A7_computation.g"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "640d90f6ee401241ff62834d0d1b33f83049e99b8bfdfa04ed1b0a1635dde3e7",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/LICENSE"
+    },
+    {
+      "file": "README.md",
+      "sha256": "d335318141c89d97aa7e5b98f81febaa1af9ab9bd406b2a9ae6fb7d19b13c59a",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/README.md"
+    },
+    {
+      "file": "build_system_from_group.g",
+      "sha256": "2f1b2fb4f3caab1e6c9507f7e768b6f8307ba0e36a8dc3a5dcaef228d958398a",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/build_system_from_group.g"
+    },
+    {
+      "file": "solution_group.g",
+      "sha256": "179f563ad1ca95f79e217f43f61a361ee243a03d047e4882a64ff1e4499cc11f",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/solution_group.g"
+    },
+    {
+      "file": "A8_computation.g",
+      "sha256": "7c57f37a8fd0d98d9cf52d92f68780e54d67065ed082e5f32b44aa69fa7584f2",
+      "source": "https://api.github.com/repos/quantum-graph-theory/trivial-Aut-nontrivial-Qut/contents/A8_computation.g"
+    }
+  ]
+}

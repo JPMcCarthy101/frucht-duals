@@ -1,0 +1,67 @@
+[
+  {
+    "order": 168,
+    "degree": 7,
+    "identity_index": 0,
+    "generator_indices": [
+      1,
+      2,
+      4,
+      24
+    ],
+    "model_file": "group_168.json",
+    "sha256": "63c680b2bf95ba1fef0e02aa2a59c0dc22093e8c301047b5eae975bf66d3ec0e"
+  },
+  {
+    "order": 360,
+    "degree": 6,
+    "identity_index": 0,
+    "generator_indices": [
+      1,
+      3,
+      12,
+      60
+    ],
+    "model_file": "group_360.json",
+    "sha256": "39c63bc0363db5a029f9dbb313ade40d2f50bf505ec5e2a2d4a9afa64dc4175c"
+  },
+  {
+    "order": 660,
+    "degree": 11,
+    "identity_index": 0,
+    "generator_indices": [
+      1,
+      2,
+      6,
+      60
+    ],
+    "model_file": "group_660.json",
+    "sha256": "2291d82f05f7cc69a57119caa11a52a9b2d0e4f51a434314856c7db4f76123c4"
+  },
+  {
+    "order": 1092,
+    "degree": 14,
+    "identity_index": 0,
+    "generator_indices": [
+      1,
+      2,
+      6,
+      78
+    ],
+    "model_file": "group_1092.json",
+    "sha256": "35e3beb48d81a1c10edd2717b67b521c860f4ceae51d0f5c0be802529b7ae918"
+  },
+  {
+    "order": 2448,
+    "degree": 18,
+    "identity_index": 0,
+    "generator_indices": [
+      1,
+      2,
+      8,
+      136
+    ],
+    "model_file": "group_2448.json",
+    "sha256": "ed19a4ce632fe88fa164acc0751059e696f833901e1a5936af702cc09fefcc8e"
+  }
+]

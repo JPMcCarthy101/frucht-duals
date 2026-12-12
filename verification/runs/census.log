@@ -1,0 +1,3 @@
+55 distinct perfect catalogue entries, 30 below 3420 at 20 orders.
+51 exclusions; positive entries: [(3420, 1), (5616, 1), (6072, 1), (7560, 1)]
+All rows, source paths and quotient-based exclusions agree with the archived catalogue export.

@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE elementary replay: upper bound 3420; separate matrix lower bound 3420",
+  "historical_rows": 22280,
+  "surviving_rows": 3420,
+  "maximum_active_rows": 22020,
+  "primary_coincidences": 4182,
+  "propagated_coincidences": 14678,
+  "total_identifications": 18860,
+  "triangle_deductions": 286906,
+  "triangle_scans": 3265190,
+  "first_coincidence": {
+    "line": 156829,
+    "record": [
+      12335,
+      80,
+      20965,
+      14,
+      20946,
+      12,
+      1270,
+      20999
+    ],
+    "rows_defined": 21000
+  },
+  "largest_deletion_burst": 18810,
+  "input_presentation_sha256": "a8973c68e684a7253eb024264a2a4dccdfdc90ce0f46f90efa0c8a0d9e04d2a4"
+}

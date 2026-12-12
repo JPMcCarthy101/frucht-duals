@@ -1,0 +1,11 @@
+168 classes 6 characters 4 commuting pairs 588 involutions 21 Klein triples 14 rank 13 K={1} seconds 0.03
+360 classes 7 characters 5 commuting pairs 1440 involutions 45 Klein triples 30 rank 29 K={1} seconds 0.05
+660 classes 8 characters 6 commuting pairs 2970 involutions 55 Klein triples 55 rank 45 K={1} seconds 0.12
+1092 classes 9 characters 4 commuting pairs 5460 involutions 91 Klein triples 91 rank 77 K={1} seconds 0.26
+2448 classes 11 characters 4 commuting pairs 14688 involutions 153 Klein triples 204 rank 137 K={1} seconds 1.06
+2520 classes 9 characters 5 commuting pairs 12600 involutions 105 Klein triples 140 rank 105 K={1} union involutions seconds 0.45
+3420 classes 12 characters 5 commuting pairs 22230 involutions 171 Klein triples 285 rank 171 K={1} union involutions seconds 1.77
+5616 classes 12 characters 6 commuting pairs 36504 involutions 117 Klein triples 234 rank 117 K={1} union involutions seconds 5.86
+6048 classes 14 characters 6 commuting pairs 45360 involutions 63 Klein triples 63 rank 49 K={1} seconds 8.75
+6072 classes 14 characters 7 commuting pairs 45540 involutions 253 Klein triples 506 rank 253 K={1} union involutions seconds 5.38
+ALL LOCAL-CHARACTER CERTIFICATES VERIFIED

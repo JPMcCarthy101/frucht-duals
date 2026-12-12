@@ -1,0 +1,7 @@
+Selected lines from the 25 November 2026 ACE run on the original presentation.
+GAP 4.12.1; ACE 5.7.0
+Original generators=171; involution relations=171; Klein relations=285
+Subgroup generators=[] (the trivial subgroup)
+Completed Todd--Coxeter enumeration: index 3420 over the trivial subgroup
+Table action: transitive, order 3420, all 456 original relations verified
+CERTIFIED: |U_2(PSL(2,19))| <=3420; independent matrix surjection gives >=3420
