@@ -1,6 +1,6 @@
-# Verification record · manuscript v7
+# Verification record · manuscripts v7 and v8
 
-The v7 revision uses the computations and run records from v6 and earlier. Section 8.4 now gives the abstract upper bound directly from the completed trivial-subgroup enumeration.
+The v7 and v8 revisions use the computations and run records from v6 and earlier. The v8 changes are editorial and do not alter the computational inputs or checks. Section 8.4 now gives the abstract upper bound directly from the completed trivial-subgroup enumeration.
 
 ## Abstract groups and concrete targets
 

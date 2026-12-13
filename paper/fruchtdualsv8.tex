@@ -1,0 +1,3405 @@
+\documentclass[a4paper, 11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{amsmath,mathtools}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\usepackage[hmargin=1.5cm, vmargin=2.5cm]{geometry}
+\usetikzlibrary{arrows,arrows.meta}
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conj}[theorem]{Conjecture}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newtheorem{thmx}{Theorem}
+\renewcommand{\thethmx}{\Alph{thmx}}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Qut}{Qut}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\Gamma}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bbone}{\mathbf 1}
+\newcommand{\hG}{\widehat{\Gamma}}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+
+\title[Solution groups and a Frucht theorem for discrete group duals]{A Frucht theorem for discrete group duals}
+
+\author{J.P. McCarthy}
+\address{%
+Department of Mathematics\\
+Munster Technological University\\
+Cork\\
+Ireland}
+
+\email{jp.mccarthy@mtu.ie}
+\subjclass[2020]{46L67; 05C25}
+\keywords{compact quantum groups, quantum automorphism groups, finite graphs, Frucht property, discrete group duals, modular solution groups, finite perfect groups}
+\date{12 December 2026}
+\begin{abstract}
+Extending the work of Roberson and Schmidt and of van Dobben de Bruyn,
+Roberson and Schmidt on binary solution groups, it is shown that a discrete
+group dual has the Frucht property if and only if it is the dual of a
+homogeneous solution group of a linear system over a finite cyclic ring.
+The smallest nonabelian finite group whose dual has the Frucht property
+is the Mermin--Peres solution group, of order $32$, and the smallest
+nontrivial finite perfect example is $\operatorname{PSL}(2,19)$, of order
+$3420$. Applying existing results on representation groups of sporadic
+geometries and binary solution-group realisation shows that the dual of
+the Monster is the full quantum automorphism group of a classically
+asymmetric finite graph. Further examples include the duals of the
+alternating groups $A_n$ for $n\geq8$ and the extraspecial groups of order
+$p^5$ and exponent $p$ for odd primes $p$.
+
+\smallskip\noindent\textbf{Author's verification.}
+Substantial parts of this paper have been checked by the author. Artificial
+intelligence has also been used extensively in the development, exposition and
+checking of the mathematics. It is the author's intention to personally verify
+all the mathematics in this paper. This process is ongoing.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{Introduction}
+
+The symmetries of an object form a group. Is the converse true? For finite groups,
+Frucht showed in 1939 that every such group is the automorphism group of a finite
+graph \cite{Frucht1939}. For a discrete group $\G$, the question here is whether
+there exists a finite simple graph $X$ with $\Qut(X)\cong\widehat\G$ as compact
+quantum groups. This is the \emph{Frucht property} for $\widehat\G$.
+
+Banica and the author established obstructions for ordinary graphs by considering
+the classical symmetries forced by a quantum action \cite[\S\S5--6]{BanicaMcCarthy2021}.
+Roberson and Schmidt realised binary solution-group duals on coloured graphs
+\cite[Theorem~3.8]{RobersonSchmidt2022}. Van Dobben de Bruyn, Roberson and
+Schmidt obtained ordinary graphs by a decolouring construction and proved
+that Frucht's original graphs have no extra quantum symmetry
+\cite[Theorem~4.7, Corollary~5.5 and Theorem~8.4]{vdBRS2025}.
+Their work is a principal starting point for the present paper. Section~\ref{sec:sufficiency}
+extends their graph construction from binary systems to systems over finite
+cyclic rings, while Sections~\ref{sec:magic-representations}--\ref{sec:necessity}
+establish the converse. Their involution systems for finite perfect groups
+\cite[\S6]{vdBRS2025} also supply the starting presentations for the perfect-group
+investigation and the alternating-group result below.
+For finite quantum graphs, Brannan,
+Gromada, Matsuda, Skalski and Wasilewski proved a Frucht theorem for all finite
+quantum groups \cite[Theorem~A]{BrannanEtAl2025}. Appendix~\ref{app:frucht-framework}
+explains the role of the choice of objects in these statements.
+
+The following characterisation concerns ordinary graphs. The row relations impose
+commutation only among the variables occurring together in that row.
+
+\begin{definition}[Homogeneous modular solution group]\label{def:solution}
+Fix \(m\ge2\), and let $M=(a_{ki})\in M_{r\times n}(\mathbb{Z}_m)$.  For a row \(k\) put
+\[
+S_k=\{i: a_{ki}\ne0\}.
+\]
+The \emph{homogeneous modular solution group} \(\Gamma_m(M)\) is generated by \(g_1,\ldots,g_n\), with defining relations
+\begin{align}
+ g_i^m&=1 &&(1\le i\le n),\label{eq:orders}\\
+ [g_i,g_j]&=1 &&(i,j\in S_k,\;1\le k\le r),\label{eq:localcomm}\\
+ \prod_{i\in S_k}g_i^{a_{ki}}&=1 &&(1\le k\le r).\label{eq:rowrel}
+\end{align}
+The product in \eqref{eq:rowrel} is well defined because of \eqref{eq:localcomm}.  Coefficients are represented by integers, with exponents taken modulo \(m\).
+\end{definition}
+
+\begin{theorem}[Characterisation]\label{thm:main}
+For a discrete group \(\G\), the following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item There exists a finite, simple, undirected graph \(X\) with \(\Qut(X)\cong\widehat\G\).
+\item There are \(m\ge2\) and a finite matrix \(M\) over \(\Z/m\Z\) such that \(\G\cong\Gamma_m(M)\).
+\end{enumerate}
+The isomorphism in (i) is that of compact quantum groups. The group $\G$ may be infinite.
+\end{theorem}
+
+The idea of the forward implication is that adjacency sees precisely which pairs
+of coefficients have nonzero product. For a discrete group dual these products
+record how the finite abelian orbit subgroups intersect. Amalgamating the orbit
+subgroups along these intersections gives back $\G$ and supplies its equations
+(Sections~\ref{sec:magic-representations}--\ref{sec:necessity}). Conversely,
+a cyclic Frucht graph represents each variable, and incidence with the equation
+vertices imposes the row relations (Section~\ref{sec:sufficiency}).
+
+The quotient obstructions in Section~\ref{sec:obstructions} exclude, in
+particular, a faithful action of the binary icosahedral dual on an asymmetric
+graph, as contemplated in \cite[end of \S6]{BanicaMcCarthy2021}. Together
+with the positive constructions, they give the two order minima stated in the
+abstract. Appendix~\ref{app:perfect-census}
+accounts for all $55$ nontrivial perfect groups through order $7560$.
+Section~\ref{sec:further} treats sporadic and alternating groups and an
+odd-order extraspecial family.
+
+The computational materials, group presentations, perfect-group census and
+research provenance accompanying the paper are collected at
+\begin{center}
+\url{https://github.com/JPMcCarthy101/frucht-duals}.
+\end{center}
+
+\section{Preliminaries}\label{sec:preliminaries}
+The notation $C(\mathbb G)$ denotes the universal function algebra of a
+compact quantum group; a morphism of function algebras is a unital
+$*$-homomorphism intertwining the coproducts (contravariant to the
+corresponding quantum group morphism).
+For a discrete group $\G$ write $C(\widehat\G)=C^*(\G)$ for its full group
+$\mathrm C^*$-algebra. The polynomial Hopf $*$-algebra is
+$\mathcal O(\widehat\G)=\mathbb C\G$, with $\Delta(g)=g\otimes g$.
+Write $\lambda$ for the left regular representation, whose image gives the reduced completion. On $\mathbb C\G$
+the Haar trace $h$ takes the coefficient of the identity, so that
+$h(x^*x)=\sum_g|a_g|^2$ for $x=\sum_g a_g g$.
+
+A \emph{magic unitary} is a square matrix of projections whose rows and columns
+are partitions of unity. It is a corepresentation if
+$\Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj}$. A magic corepresentation on the
+vertices of a finite simple undirected graph $X$ preserves adjacency when
+$du=ud$, where $d$ is its adjacency matrix. The universal algebra on these
+relations is $C(\Qut(X))$; the notation $G^+(X)=\Qut(X)$ is also used.
+An action gives a morphism from this algebra to the acting quantum group's
+function algebra. The action is faithful when its coefficients generate that
+algebra, and full realisation means the morphism is an isomorphism.
+Abelianising the universal algebra gives $C(G(X))$, where $G(X)=\Aut(X)$
+(Appendix~\ref{app:quantisation}).
+
+Vertices $i,j$ are in the same orbit when $u_{ij}\ne0$.
+Ordered pairs $(i,k)$ and $(j,\ell)$ are in the same \emph{orbital} when
+$u_{ij}u_{k\ell}\ne0$. For distinct orbits $V,W$ the mixed orbital is
+\emph{total} when all of $V\times W$ is one orbital.
+\begin{lemma}[Adjacency and nonzero products {\cite[Theorem~5.5]{BanicaMcCarthy2021}}]\label{lem:orbitals}\label{sec:fourier}
+For a magic corepresentation $u$, the relation $du=ud$ is equivalent to
+\[
+ u_{ij}u_{k\ell}\ne0\quad\Longrightarrow\quad d_{ik}=d_{j\ell}.
+\]
+\end{lemma}
+\begin{proof}
+Row and column orthogonality give
+\[
+ u_{ij}(du-ud)_{i\ell}u_{k\ell}
+    =(d_{ik}-d_{j\ell})u_{ij}u_{k\ell}.
+\]
+This gives the implication from adjacency. Conversely the right-hand side
+vanishes for every $j,k$. Summing the left-hand side over $j,k$ gives
+$(du-ud)_{i\ell}=0$.
+\end{proof}
+\section{Magic representations of discrete group duals}\label{sec:magic-representations}
+
+\subsection{Classification of transitive magic representations}
+
+Proposition~2.2 of \cite{BanicaMcCarthy2021} gives transitive magic
+representations from cyclic subgroups. The description in Theorem~2.3
+there overlooks other finite abelian subgroups. Simon Schmidt pointed out
+this issue. In particular a Klein four-group can occur in an orbit of
+$\widehat{A_4}$ or $\widehat{A_5}$, so the totality assertion in the proof
+of Theorem~6.5 there needs correction. Section~\ref{sec:motivate} gives the
+repaired arguments.
+
+Over $\mathbb C$, Bichon's grading of the algebra of functions on each
+orbit gives a transitive finite abelian permutation group, hence its
+regular action \cite[Lemma~5.1, Proposition~5.2 and Corollary~5.3]{Bichon2008}.
+The grading is faithful on the subgroup supporting that block. A singleton
+has support $\{e\}$. The following alternative proof gives the individual
+coefficients. A \emph{duality map} is an isomorphism
+$\theta:H\to\widehat H$ satisfying $\theta(g)(h)=\theta(h)(g)$.
+\begin{proposition}
+Each transitive magic representation of $C(\widehat{\Gamma})$ is given by $u^H\in M_{|H|}(C(\widehat{\Gamma}))$ for a finite abelian subgroup $H\leq \Gamma$, and, up to permutation equivalence,
+$$
+u^H_{\alpha,\beta}
+=\frac{1}{|H|}\sum_{h\in H}
+\overline{\theta(\alpha\beta^{-1})(h)}\,h
+\qquad (\alpha,\beta\in H),
+$$
+where $\theta:H\to\widehat H$ is a duality map.
+\end{proposition}
+
+\begin{proof}
+Let $v\in M_n(C(\widehat\Gamma))$ be transitive. Its entries belong to $\mathbb C\Gamma$.
+Its coefficient Hopf $*$-subalgebra is a group algebra $\mathbb CH$ for
+a subgroup $H\le\Gamma$: applying a coefficient functional to one leg
+of $\Delta(x)=\sum a_g g\otimes g$, for $x=\sum a_g g$ in the subalgebra,
+puts $g$ in the subalgebra whenever $a_g\ne0$. Products and involution supply the
+subgroup law. Thus
+\begin{equation}
+\mathrm{C}^*(v_{ij}\colon 1\leq i,j\leq n)
+\cong C(\widehat H).
+\label{Lambda}
+\end{equation}
+
+\bigskip
+
+Let $\Phi:C(\widehat{\Gamma})^*\to M_n(\mathbb{C})$ be the Birkhoff slice:
+$$
+\Phi(\varphi)_{ij}=\varphi(v_{ij}).
+$$
+Consider the algebra $A_\Phi$ generated by the Birkhoff slices of states:
+
+$$
+A_\Phi=
+\langle \Phi(\varphi):
+\varphi\in\mathcal{S}(C(\widehat{\Gamma}))\rangle.
+$$
+The counit gives $\Phi(\varepsilon)=I_n$. The antipode $S$ of the
+discrete group dual is the bounded $*$-antihomomorphism $g\mapsto g^{-1}$.
+Thus $\varphi\circ S$ is a state. Since $S(v_{ij})=v_{ji}$,
+the slices are closed under taking adjoints:
+\begin{align*}
+(\Phi(\varphi)^*)_{ij}
+&=\overline{\varphi(v_{ji})}\\
+&=\varphi(v_{ji}^*)\\
+&=\varphi(v_{ji})\\
+&=\varphi(S(v_{ij}))\\
+&=\Phi(\varphi\circ S)_{ij}\\
+\implies\quad
+\Phi(\varphi)^*&=\Phi(\varphi\circ S).
+\end{align*}
+The Birkhoff slice is multiplicative, $\Phi(\varphi\star\psi)=\Phi(\varphi)\Phi(\psi)$, and as $C(\widehat{\Gamma})$ is cocommutative, the convolution of states is commutative, so:
+$$
+\Phi(\varphi)\Phi(\psi)
+=\Phi(\psi)\Phi(\varphi)
+\qquad
+(\varphi,\psi\in\mathcal{S}(C(\widehat{\Gamma}))).
+$$
+That is, the algebra $A_\Phi$ generated by the Birkhoff slices of states is a commutative $\mathrm{C}^*$-algebra of $M_n(\mathbb{C})$. Therefore the slices may all be simultaneously diagonalised so that $\dim A_\Phi\leq n$. Furthermore, as the continuous dual $C(\widehat{\Gamma})^*$ is the linear span of the state space, and $\Phi$ is linear, $\Phi(\rho)\in A_\Phi$ for all $\rho\in C(\widehat{\Gamma})^*$.
+
+Since the first row is a partition of unity with each entry nonzero, the $v_{1j}$ are linearly independent. Choose states $\psi_1,\dots,\psi_n\in\mathcal{S}(C(\widehat{\Gamma}))$ with
+$$
+\psi_k(v_{1j})=\delta_{k,j},
+$$
+which is possible since the $v_{1j}$ are non-zero mutually orthogonal projections. By considering their first rows, the Birkhoff slices $\Phi(\psi_k)$ for $1\leq k\leq n$ are linearly independent, therefore $\dim A_\Phi=n$.
+
+Suppose $v_{i\ell}$ outside of the first row is not in the linear span of the $v_{1j}$ and choose $\omega\in C(\widehat{\Gamma})^*$ such that $\omega(v_{i\ell})=1$ but equal to zero on each $v_{1j}$. It follows that $\Phi(\omega)\in A_\Phi$ is linearly independent of the $\Phi(\psi_k)$, which is a contradiction to $\dim A_\Phi=n$. Therefore the linear span
+$$
+\operatorname{span}\{v_{ij}\colon 1\leq i,j\leq n\}
+=
+\operatorname{span}\{v_{1j}\colon 1\leq j\leq n\}.
+$$
+The first-row projections span a commutative $*$-algebra of dimension $n$.
+It contains every $v_{ij}$ and is already closed. Thus the group algebra
+in \eqref{Lambda} is commutative of dimension $n$, so $H$ is abelian of
+order $n$.
+
+\bigskip
+
+Choose a Fourier transform implementing Pontryagin duality $\mathcal F:C(\widehat H)\to C(H)$ given by a \emph{duality map}, a group isomorphism $\theta:H\to\widehat H$ which satisfies $\theta(g)(h)=\theta(h)(g)$ (on a product of cyclic groups take the product of the usual symmetric pairings):
+$$
+\mathcal F(g)(h)=\theta(g)(h).
+$$
+Since $\theta$ is an isomorphism onto the character group of $H$, this defines a unital $*$-isomorphism. This unital $*$-isomorphism is an isomorphism of compact quantum groups:
+\begin{align*}
+\Delta_{C(H)}(\mathcal F(g))(h,k)
+&=\mathcal F(g)(hk)&\\
+&=\theta(g)(hk)&\\
+&=\theta(g)(h)\theta(g)(k)&
+\qquad
+(\theta(g)\in\operatorname{Hom}(H,\mathbb T))\\
+&=\mathcal F(g)(h)\mathcal F(g)(k)&\\
+&=(\mathcal F(g)\otimes\mathcal F(g))(h,k)&
+\qquad
+(C(H\times H)\cong C(H)\otimes C(H))\\
+&=((\mathcal F\otimes\mathcal F)(g\otimes g))(h,k)&\\
+&=((\mathcal F\otimes\mathcal F)
+\Delta_{C(\widehat H)}(g))(h,k),&\\
+\implies\quad
+\Delta_{C(H)}\circ\mathcal F
+&=(\mathcal F\otimes\mathcal F)
+\circ\Delta_{C(\widehat H)}&.
+\end{align*}
+
+Therefore, $\mathcal F(v)$ is a transitive magic representation of $H$, necessarily, due to transitivity and $|H|=n$, with entries $\mathcal F(v_{ij})$ minimal projections in $C(H)$, that is each is of the form $\delta_h\in C(H)$. The (classical) transitive magic representation $\mathcal F(v)$ defines a transitive action $H\curvearrowright\{1,2,\dots,n\}$:
+$$
+h\cdot j=i
+\iff \mathcal F(v_{ij})(h)=1.
+$$
+As $|H|=n$, this transitive action is regular, which implies that the indices may be given by $\alpha,\beta\in H$:
+$$
+\mathcal F(v_{\alpha,\beta})
+=\delta_{\alpha\beta^{-1}}.
+$$
+
+\bigskip
+
+Finally, applying the inverse Fourier transform over $H$ gives the precise form of the $v_{\alpha,\beta}$, and equivalence up to permutations of $H$. Indeed, by character orthogonality and the symmetry of $\theta$,
+$$
+\mathcal F^{-1}(\delta_g)
+=
+\frac{1}{|H|}
+\sum_{h\in H}
+\overline{\theta(g)(h)}\,h
+\qquad(g\in H).
+$$
+Therefore,
+$$
+v_{\alpha,\beta}
+=
+\frac{1}{|H|}
+\sum_{h\in H}
+\overline{\theta(\alpha\beta^{-1})(h)}\,h
+\qquad(\alpha,\beta\in H).
+$$
+\end{proof}
+
+As either index varies over $H$, with the other fixed,
+$\theta(\alpha\beta^{-1})$ ranges over all of $\widehat H$.
+Thus every row and column consists of the complete family
+of Fourier projections
+\begin{equation}p_{H,\chi}=\frac{1}{|H|}
+\sum_{h\in H}
+\overline{\chi(h)}\,h\qquad (\chi\in\widehat{H}),\label{eq:fourierproj}\end{equation}
+each appearing exactly once. In particular, the choice of
+duality map changes only the labelling of the coefficients,
+not which Fourier projections occur.
+
+
+\subsection{The mixed-block product test}
+\begin{lemma}[Exact mixed-block product test]\label{lem:intersection}
+Let \(H,K\le\G\) be finite abelian subgroups and \(\chi\in\widehat H\), \(\psi\in\widehat K\).  Then
+\begin{equation}\label{eq:intersection}
+ p_{H,\chi}p_{K,\psi}\ne0
+ \quad\Longleftrightarrow\quad
+ \chi|_{H\cap K}=\psi|_{H\cap K}.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+Put \(I=H\cap K\). When restricted to the algebra of regular functions $\mathcal{O}(\widehat{\Gamma})\cong \mathbb{C}\Gamma$, the Haar state on $C(\widehat{\Gamma})$ is given by the coefficient of the identity.  Expanding \eqref{eq:fourierproj}, and using orthogonality of characters, gives
+\begin{align*}
+h(p_{H,\chi}p_{K,\psi})
+ &=\frac{1}{|H||K|}\sum_{g\in I}\overline{\chi(g)}\psi(g)\\
+ &=\begin{cases}\displaystyle\frac{|I|}{|H||K|},&\chi|_I=\psi|_I,\\[4pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{align*}
+  The group-ring trace formula in Section~\ref{sec:preliminaries} gives faithfulness on $\mathbb C\Gamma$. As $h$ is tracial, for projections $p,q\in C(\widehat{\Gamma})$, $h(pq)=h(|pq|^2)$. Therefore if $h(pq)=0$ for projections $p,q\in\mathcal{O}(\widehat{\Gamma})$, then $pq=0$ in $\mathcal{O}(\widehat{\Gamma})$, hence also in its universal completion.
+\end{proof}
+
+In particular, two Fourier coefficients in blocks \(H_i,H_j\) have zero product precisely when the corresponding characters restrict differently to \(H_i\cap H_j\).
+
+
+\section{From a Frucht dual to a solution group}\label{sec:necessity}
+\subsection{Universal abelian amalgamation}\label{sec:amalgam}
+For each orbit take its finite abelian support subgroup inside $\Gamma$.\footnote{The development of this construction is described in \hyperref[sec:origins]{Origins, AI assistance and verification}.}
+Use each distinct subgroup $H_i$ once in the free product below. Two
+isomorphic subgroups with different elements remain separate factors.
+If $H_i$ supports several orbits, all those blocks are retained in the
+fundamental matrix. Write $\jmath_i$ for the free-product inclusion and
+$\iota_i$ for its composite with the quotient onto $\Lambda$.
+
+
+\begin{proposition}[Universal amalgam rigidity]\label{prop:rigidity}
+Suppose \(X\) is a finite graph and \(G^+(X)\cong\widehat\G\).
+
+Let \(H_1,\ldots,H_s\le\G\) be the finite abelian subgroups occurring in the transitive Fourier-block decomposition of the fundamental magic representation.  Form the group
+\begin{equation}\label{eq:lambda}
+ \Lam=\bigl(H_1*\cdots*H_s\bigr)\Big/
+ \left\langle\!\left\langle
+\jmath_i(h)\jmath_j(h)^{-1}:h\in H_i\cap H_j
+ \right\rangle\!\right\rangle,
+\end{equation}
+where the relations identify the two copies of each common element.
+Then the canonical surjection $\pi:\Lambda\twoheadrightarrow\Gamma$ is an isomorphism.
+\end{proposition}
+\begin{proof}
+
+Choose a compact-quantum-group isomorphism
+$\varphi:C(G^+(X))\to C^*(\G)$ and transport its
+fundamental magic unitary to
+$u\in M_{|X|}(C^*(\G))$. Up to indexing, its
+transitive blocks are of the form $u^{H_i}$,
+for abelian subgroups $H_i\leq\Gamma$.
+The coefficients of $u$ belong to the group algebras $\mathbb C H_i$
+and generate $C^*(\Gamma)$. Put $K=\langle H_1,\ldots,H_s\rangle$.
+If $g\notin K$, the bounded functional
+$x\mapsto\langle\delta_g,\lambda(x)\delta_e\rangle$ for the left regular
+representation $\lambda$ (inner product linear in its second variable)
+vanishes on the closed algebra generated by $K$, whereas its value on
+$g$ is one. Hence $K=\Gamma$.
+Furthermore, the inclusions $H_i\hookrightarrow\Gamma$
+agree on their intersections $H_i\cap H_j$,
+so the elements of the $H_i$ satisfy the
+defining amalgamation relations of $\Lambda$.
+Therefore, by the universal property, there is
+a homomorphism $\pi:\Lambda\to\Gamma$ satisfying
+$\pi\circ\iota_i(h)=h$ for every $h\in H_i$.
+Since the $H_i$ generate $\Gamma$, this
+homomorphism is surjective.
+
+
+The homomorphism $\pi:\Lambda\to\Gamma$ preserves the
+intersections of the subgroups $H_i$.
+
+First, since $\pi\circ\iota_i:H_i\to\Gamma$
+is the inclusion map, each $\iota_i$ is injective.
+Thus each $\iota_i$ identifies $H_i$ with an
+isomorphic copy $\iota_i(H_i)$ inside $\Lambda$.
+
+For $h\in H_i\cap H_j$, the defining relations
+of $\Lambda$ give
+\[
+\iota_i(h)=\iota_j(h).
+\]
+Consequently,
+\[
+\iota_i(H_i\cap H_j)
+\subseteq \iota_i(H_i)\cap\iota_j(H_j).
+\]
+
+Conversely, suppose
+$x\in\iota_i(H_i)\cap\iota_j(H_j)$.
+Then there exist $h\in H_i$ and $k\in H_j$
+such that
+\[
+x=\iota_i(h)=\iota_j(k).
+\]
+Applying $\pi$ gives
+\[
+h=\pi(\iota_i(h))
+ =\pi(\iota_j(k))=k.
+\]
+Hence $h=k\in H_i\cap H_j$, and therefore
+$x\in\iota_i(H_i\cap H_j)$.
+
+It follows that
+\[
+\iota_i(H_i)\cap\iota_j(H_j)
+=\iota_i(H_i\cap H_j)
+=\iota_j(H_i\cap H_j).
+\]
+In particular, the restriction of $\pi$ gives
+an isomorphism
+\begin{equation}\label{eq:intersections-preserved}
+\left.\pi\right|_{\iota_i(H_i)\cap\iota_j(H_j)}
+:
+\iota_i(H_i)\cap\iota_j(H_j)
+\xrightarrow{\ \cong\ }
+H_i\cap H_j.
+\end{equation}
+
+
+Construct
+$\widetilde u\in M_{|X|}(C^*(\Lam))$
+by using, in each transitive block, the same
+Fourier projection formulas applied to the
+isomorphic copies $\iota_i(H_i)$ in $\Lam$,
+with the same indexing as in $u$.
+The diagonal blocks are magic, and all
+off-block entries are zero, so $\widetilde u$
+is magic.
+
+Consider two nonzero coefficients of $u$,
+say $p_{H_i,\chi}$ and $p_{H_j,\psi}$,
+where $\chi\in\widehat{H_i}$ and
+$\psi\in\widehat{H_j}$.
+The corresponding coefficients of
+$\widetilde u$ are
+$p_{\iota_i(H_i),\widetilde\chi}$ and
+$p_{\iota_j(H_j),\widetilde\psi}$,
+where the characters are transported
+through the isomorphisms $\iota_i$ and
+$\iota_j$, respectively. Thus
+\[
+\widetilde\chi(\iota_i(h))=\chi(h),
+\qquad
+\widetilde\psi(\iota_j(k))=\psi(k).
+\]
+
+By \eqref{eq:intersections-preserved},
+the restriction of $\pi$ is an isomorphism
+from
+$\iota_i(H_i)\cap\iota_j(H_j)$
+onto $H_i\cap H_j$.
+Consequently, the restrictions of
+$\chi$ and $\psi$ agree on $H_i\cap H_j$
+if and only if the restrictions of
+$\widetilde\chi$ and $\widetilde\psi$
+agree on
+$\iota_i(H_i)\cap\iota_j(H_j)$.
+
+Applying Lemma~\ref{lem:intersection}
+in the two ambient groups therefore gives
+\[
+p_{H_i,\chi}p_{H_j,\psi}=0
+\quad\Longleftrightarrow\quad
+p_{\iota_i(H_i),\widetilde\chi}
+p_{\iota_j(H_j),\widetilde\psi}=0.
+\]
+Thus any two corresponding coefficients
+of $u$ and $\widetilde u$ have zero product
+simultaneously. Products involving
+off-block entries, which are identically
+zero in both matrices, cause no difficulty.
+
+Since $ud=du$, Lemma~\ref{lem:orbitals}
+now implies
+\[
+\widetilde u d=d\widetilde u.
+\]
+
+
+Universality therefore gives a unital \(*\)-homomorphism
+\[
+ q:C(G^+(X))\longrightarrow C^*(\Lam),
+\]
+whose image contains the Fourier projections of all the factors.  By Fourier inversion those projections recover every generator of \(\Lam\), proving surjectivity.  The induced quotient \(C^*(\pi):C^*(\Lam)\twoheadrightarrow C^*(\G)\) satisfies
+\[
+ C^*(\pi)\circ q=\varphi.
+\]
+As \(\varphi\) is an isomorphism, \(q\) has zero kernel.  Hence \(q\) and \(C^*(\pi)\) are both isomorphisms.
+Since $C^*(\pi)$ is injective and the canonical map
+$\Lambda\to C^*(\Lambda)$ is injective, it follows
+that $\pi$ is injective.
+
+\end{proof}
+
+\subsection{From the amalgam to a modular linear system}\label{sec:tables}
+
+Recall that the exponent of a finite group $G$ is the least
+integer $m>0$ such that $g^m=e$ for all $g\in G$.
+
+\begin{proposition}[Multiplication-table system]\label{prop:tables}
+Let $\Gamma$ be a group generated by finite abelian subgroups
+$H_1,\ldots,H_s$, and suppose that $\Gamma$ is their universal
+amalgam along their pairwise intersections, as in
+\eqref{eq:lambda}. Then $\Gamma$ is a homogeneous solution
+group over $\Z_m$ for any integer $m\geq 2$ divisible by
+$\exp(H_1\times\cdots\times H_s)$.
+\end{proposition}
+
+\begin{proof}
+Write $S=H_1\cup\cdots\cup H_s$. By assumption, the elements
+of $S$ generate $\Gamma$.
+
+Introduce a variable $x_g$ for each $g\in S\setminus\{e\}$,
+and write $x_e=0$ as a convention, not as a variable.
+For every $i=1,\ldots,s$ and every ordered pair
+$g,h\in H_i$, introduce the equation
+\begin{equation}\label{eq:table-equations}
+x_g+x_h-x_{gh}=0\pmod m.
+\end{equation}
+The ordered pairs $(g,e)$ and $(e,g)$ may be omitted,
+as their equations reduce to $0=0$.
+If variables coincide, collect their coefficients modulo $m$.
+For example, for the ordered pair $(g,g)$, the equation
+\[
+x_g+x_g-x_{g^2}=0
+\]
+becomes
+\[
+2x_g-x_{g^2}=0,
+\]
+with coefficients interpreted modulo $m$.
+The resulting equations form a finite homogeneous linear
+system $Mx=0$ over $\Z_m$.
+
+Let $L=\Gamma_m(M)$ be its homogeneous solution group,
+with canonical generators $X_g$ for
+$g\in S\setminus\{e\}$, and write $X_e=e$.
+
+For each $i$ the rows give
+\begin{equation}\label{eq:tableproduct}
+ X_gX_h=X_{gh}\qquad(g,h\in H_i).
+\end{equation}
+For distinct nonidentity $g,h$ with $gh\ne e$, the three letters are
+distinct and the row imposes commutation and the product relation.
+If $gh=e$, the row gives $X_h=X_g^{-1}$. A repeated letter gives
+$X_{g^2}=X_g^2$, with $X_e=1$. At $m=2$, $g^2=e$ in $H_i$ and the
+order relation already supplies $X_g^2=1$. An identity letter gives
+the stated equality by convention.
+Consequently, for each $i$, the assignment
+\[
+\phi_i:H_i\to L,\qquad g\mapsto X_g
+\]
+is a group homomorphism. Moreover, if
+$g\in H_i\cap H_j$, then
+\[
+\phi_i(g)=X_g=\phi_j(g),
+\]
+since there is only one variable for each
+element of $S$. Thus the homomorphisms $\phi_i$
+respect the defining identifications of the universal
+amalgam. By its universal property, they induce a
+homomorphism
+\[
+f:\Gamma\to L.
+\]
+
+Conversely, the elements $g\in S$ satisfy the defining relations of $L$ in $\Gamma$.
+
+First, each $g\in S$ belongs to $H_i$ for some
+$i$. Since $\exp(H_i)\mid m$, it follows that
+$g^m=e$. Thus the order-$m$ relations are satisfied.
+
+Second, the commutation relations of $L$ require
+that generators corresponding to variables occurring
+with nonzero coefficients in the same equation commute.
+Every equation \eqref{eq:table-equations} arises from
+elements $g,h,gh$ of a single subgroup $H_i$.
+Since $H_i$ is abelian, these elements commute in
+$\Gamma$. Thus all the required commutation relations
+are satisfied.
+
+Finally, the equation relation associated with
+\eqref{eq:table-equations} is
+\[
+X_gX_hX_{gh}^{-1}=e,
+\]
+which holds under the assignment $X_g\mapsto g$,
+since $gh(gh)^{-1}=e$ in $H_i$, and hence in
+$\Gamma$. Collecting repeated variables and reducing
+coefficients modulo $m$ does not affect this conclusion,
+because the relevant elements commute and have
+$m$-th power equal to $e$.
+
+Therefore, by the universal property of the presentation
+of $L$, the assignment $X_g\mapsto g$ extends to a
+homomorphism
+\[
+h:L\to\Gamma.
+\]
+
+For every $g\in S$,
+\[
+(h\circ f)(g)=h(X_g)=g.
+\]
+Since $S$ generates $\Gamma$, this gives
+$h\circ f=\mathrm{id}_\Gamma$.
+Similarly, for every canonical generator $X_g$ of $L$,
+\[
+(f\circ h)(X_g)=f(g)=X_g.
+\]
+Since the $X_g$ generate $L$, this gives
+$f\circ h=\mathrm{id}_L$.
+
+Hence $f$ and $h$ are inverse isomorphisms, and
+\[
+\Gamma\cong\Gamma_m(M).
+\]
+\end{proof}
+
+
+\begin{corollary}[Graph to modular system]\label{cor:necessary}
+If \(G^+(X)\cong\widehat\G\) for a finite graph \(X\), then \(\G\cong\Gamma_m(M)\) for some finite homogeneous modular system.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:rigidity}, then Proposition~\ref{prop:tables}.
+\end{proof}
+
+
+\section{From a solution group to a Frucht dual}\label{sec:sufficiency}
+\subsection{Cyclic Frucht graphs and the coloured graph}\label{sec:gadget}
+Let $M$ be a homogeneous system over $\mathbb Z_m$, $m\ge2$.
+The aim is to construct a finite graph $X_M$ with
+$G^+(X_M)\cong\widehat{\Gamma_m(M)}$. In the binary graph of
+\cite[Definition~3.8]{vdBRS2025}, following \cite{RobersonSchmidt2022},
+incidence records agreement between a value of a variable and a
+satisfying assignment to an equation. Over $\mathbb Z_m$ each variable
+is represented by a cyclic Frucht graph, with a distinguished orbit
+carrying all $m$ translations.
+\begin{lemma}[A cyclic graph with a distinguished regular orbit]\label{lem:frucht}
+For every $m\ge2$ there exists a finite graph $F_m$ such that
+$$
+G^+(F_m)\cong \Z_m,
+$$
+and $F_m$ contains a $\Z_m$-invariant orbit
+$$
+P=\{p_t:t\in \Z_m\}
+$$
+on which $\Z_m$ acts regularly by
+$$
+a\cdot p_t=p_{a+t}.
+$$
+\end{lemma}
+
+\begin{proof}
+For $m\geq3$, take Frucht's original graph associated to $\Z_m$
+\cite[Definition~8.1]{vdBRS2025}. The original Cayley vertices have
+degree $2(m-1)$ and the auxiliary vertices have degree at most three.
+Translation sends each branch for $(t,t+d)$ to the branch in the same
+position for $(t+a,t+a+d)$. The original vertices therefore form a
+regular orbit. Frucht's construction gives the classical automorphism
+group $\mathbb Z_m$, and \cite[Theorem~8.4]{vdBRS2025} identifies this
+with the full quantum automorphism group. For $m=2$ take $F_2=K_2$
+with the usual action on its two vertices.
+\end{proof}
+\begin{example}
+The edge-coloured directed Cayley graph of $\mathbb Z_3$ and its corresponding Frucht graph $F_3$. The decolouring asymmetric subgraphs respect the rotation action on the distinguished regular orbit $P=\{p_0,p_1,p_2\}$.
+
+\begin{center}
+\begin{tikzpicture}[
+  line cap=round,line join=round,
+  edge/.style={line width=.58pt},
+  aux/.style={circle,fill=black,inner sep=0pt,minimum size=2.65pt},
+  main/.style={circle,draw=black,fill=white,line width=.8pt,inner sep=0pt,minimum size=5.8pt},
+  plus/.style={-{Stealth[length=2.4mm,width=1.65mm]},line width=.85pt},
+  minus/.style={-{Stealth[length=2.4mm,width=1.65mm]},line width=.7pt,dash pattern=on 2.8pt off 2pt},
+  lab/.style={font=\small,inner sep=1pt}]
+  \node[main] (c0) at (0.0000,1.2912) {};
+  \node[main] (c1) at (1.1182,-0.6456) {};
+  \node[main] (c2) at (-1.1182,-0.6456) {};
+  \draw[plus] (c0) to[bend left=12] (c1);
+  \draw[minus] (c1) to[bend left=12] (c0);
+  \draw[plus] (c1) to[bend left=12] (c2);
+  \draw[minus] (c2) to[bend left=12] (c1);
+  \draw[plus] (c2) to[bend left=12] (c0);
+  \draw[minus] (c0) to[bend left=12] (c2);
+  \node[lab,anchor=south] at (c0.north) {$p_0$};
+  \node[lab,anchor=north west] at (c1.south east) {$p_1$};
+  \node[lab,anchor=north east] at (c2.south west) {$p_2$};
+  \node[font=\small] at (0,2.95) {$\operatorname{Cay}(\mathbb{Z}_3,\{1,2\})$};
+  \draw[plus] (-1.02,-1.58) -- (-.45,-1.58) node[right,font=\small] {$+1$};
+  \draw[minus] (.30,-1.58) -- (.87,-1.58) node[right,font=\small] {$-1$};
+  \node[font=\Large] at (1.98,0) {$\longrightarrow$};
+  \begin{scope}[xshift=4.9cm]
+    \coordinate (p0) at (0.0000,2.0496);
+    \coordinate (p1) at (1.7750,-1.0248);
+    \coordinate (p2) at (-1.7750,-1.0248);
+    \coordinate (q011) at (0.9571,1.2084);
+    \coordinate (q012) at (1.1723,1.3327);
+    \coordinate (q013) at (1.3875,1.4569);
+    \coordinate (q014) at (1.6027,1.5812);
+    \coordinate (r011) at (1.5251,0.2246);
+    \coordinate (r012) at (1.7403,0.3489);
+    \coordinate (r013) at (1.9555,0.4731);
+    \coordinate (r014) at (2.1707,0.5974);
+    \coordinate (r015) at (2.3859,0.7216);
+    \coordinate (q101) at (0.83854,-0.01239);
+    \coordinate (q102) at (0.63069,-0.13239);
+    \coordinate (r101) at (0.40854,0.73239);
+    \coordinate (r102) at (0.20069,0.61239);
+    \coordinate (r103) at (-0.00715,0.49239);
+    \coordinate (q121) at (0.5680,-1.4330);
+    \coordinate (q122) at (0.5680,-1.6815);
+    \coordinate (q123) at (0.5680,-1.9300);
+    \coordinate (q124) at (0.5680,-2.1785);
+    \coordinate (r121) at (-0.5680,-1.4330);
+    \coordinate (r122) at (-0.5680,-1.6815);
+    \coordinate (r123) at (-0.5680,-1.9300);
+    \coordinate (r124) at (-0.5680,-2.1785);
+    \coordinate (r125) at (-0.5680,-2.4270);
+    \coordinate (q211) at (-0.43000,-0.72000);
+    \coordinate (q212) at (-0.43000,-0.48000);
+    \coordinate (r211) at (0.43000,-0.72000);
+    \coordinate (r212) at (0.43000,-0.48000);
+    \coordinate (r213) at (0.43000,-0.24000);
+    \coordinate (q201) at (-1.5251,0.2246);
+    \coordinate (q202) at (-1.7403,0.3489);
+    \coordinate (q203) at (-1.9555,0.4731);
+    \coordinate (q204) at (-2.1707,0.5974);
+    \coordinate (r201) at (-0.9571,1.2084);
+    \coordinate (r202) at (-1.1723,1.3327);
+    \coordinate (r203) at (-1.3875,1.4569);
+    \coordinate (r204) at (-1.6027,1.5812);
+    \coordinate (r205) at (-1.8179,1.7054);
+    \coordinate (q021) at (-0.40854,0.73239);
+    \coordinate (q022) at (-0.20069,0.61239);
+    \coordinate (r021) at (-0.83854,-0.01239);
+    \coordinate (r022) at (-0.63069,-0.13239);
+    \coordinate (r023) at (-0.42285,-0.25239);
+    \draw[edge] (p0) -- (q011);
+    \draw[edge] (q011) -- (q012);
+    \draw[edge] (q012) -- (q013);
+    \draw[edge] (q013) -- (q014);
+    \draw[edge] (p1) -- (r011);
+    \draw[edge] (r011) -- (r012);
+    \draw[edge] (r012) -- (r013);
+    \draw[edge] (r013) -- (r014);
+    \draw[edge] (r014) -- (r015);
+    \draw[edge] (q011) -- (r011);
+    \draw[edge] (p1) -- (q101);
+    \draw[edge] (q101) -- (q102);
+    \draw[edge] (p0) -- (r101);
+    \draw[edge] (r101) -- (r102);
+    \draw[edge] (r102) -- (r103);
+    \draw[edge] (q101) -- (r101);
+    \draw[edge] (p1) -- (q121);
+    \draw[edge] (q121) -- (q122);
+    \draw[edge] (q122) -- (q123);
+    \draw[edge] (q123) -- (q124);
+    \draw[edge] (p2) -- (r121);
+    \draw[edge] (r121) -- (r122);
+    \draw[edge] (r122) -- (r123);
+    \draw[edge] (r123) -- (r124);
+    \draw[edge] (r124) -- (r125);
+    \draw[edge] (q121) -- (r121);
+    \draw[edge] (p2) -- (q211);
+    \draw[edge] (q211) -- (q212);
+    \draw[edge] (p1) -- (r211);
+    \draw[edge] (r211) -- (r212);
+    \draw[edge] (r212) -- (r213);
+    \draw[edge] (q211) -- (r211);
+    \draw[edge] (p2) -- (q201);
+    \draw[edge] (q201) -- (q202);
+    \draw[edge] (q202) -- (q203);
+    \draw[edge] (q203) -- (q204);
+    \draw[edge] (p0) -- (r201);
+    \draw[edge] (r201) -- (r202);
+    \draw[edge] (r202) -- (r203);
+    \draw[edge] (r203) -- (r204);
+    \draw[edge] (r204) -- (r205);
+    \draw[edge] (q201) -- (r201);
+    \draw[edge] (p0) -- (q021);
+    \draw[edge] (q021) -- (q022);
+    \draw[edge] (p2) -- (r021);
+    \draw[edge] (r021) -- (r022);
+    \draw[edge] (r022) -- (r023);
+    \draw[edge] (q021) -- (r021);
+    \node[main] at (p0) {};
+    \node[main] at (p1) {};
+    \node[main] at (p2) {};
+    \node[aux] at (q011) {};
+    \node[aux] at (q012) {};
+    \node[aux] at (q013) {};
+    \node[aux] at (q014) {};
+    \node[aux] at (r011) {};
+    \node[aux] at (r012) {};
+    \node[aux] at (r013) {};
+    \node[aux] at (r014) {};
+    \node[aux] at (r015) {};
+    \node[aux] at (q101) {};
+    \node[aux] at (q102) {};
+    \node[aux] at (r101) {};
+    \node[aux] at (r102) {};
+    \node[aux] at (r103) {};
+    \node[aux] at (q121) {};
+    \node[aux] at (q122) {};
+    \node[aux] at (q123) {};
+    \node[aux] at (q124) {};
+    \node[aux] at (r121) {};
+    \node[aux] at (r122) {};
+    \node[aux] at (r123) {};
+    \node[aux] at (r124) {};
+    \node[aux] at (r125) {};
+    \node[aux] at (q211) {};
+    \node[aux] at (q212) {};
+    \node[aux] at (r211) {};
+    \node[aux] at (r212) {};
+    \node[aux] at (r213) {};
+    \node[aux] at (q201) {};
+    \node[aux] at (q202) {};
+    \node[aux] at (q203) {};
+    \node[aux] at (q204) {};
+    \node[aux] at (r201) {};
+    \node[aux] at (r202) {};
+    \node[aux] at (r203) {};
+    \node[aux] at (r204) {};
+    \node[aux] at (r205) {};
+    \node[aux] at (q021) {};
+    \node[aux] at (q022) {};
+    \node[aux] at (r021) {};
+    \node[aux] at (r022) {};
+    \node[aux] at (r023) {};
+    \node[lab,anchor=south] at ([shift={(0,0.12)}]p0) {$p_0$};
+    \node[lab,anchor=north west] at ([shift={(0.12,-0.10)}]p1) {$p_1$};
+    \node[lab,anchor=north east] at ([shift={(-0.12,-0.10)}]p2) {$p_2$};
+    \node[font=\small] at (0,2.95) {$F_3$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+The linear system is composed of $r$ modular equations:
+$$\sum_{i\in S_k}M_{ki}\alpha_i=0\qquad (1\leq k\leq r).$$
+ Their solution sets, $L_k$ are abelian groups:
+
+\begin{proposition}\label{prop:row-solutions}
+Let $M\in M_{r\times n}(\Z_m)$,
+let $S_k$ denote the support of row $k$, and let
+$\Z_m^{S_k}$ denote the set of functions
+$S_k\to\Z_m$. Define the solution set of row $k$:
+$$
+L_k=\left\{\alpha\in\Z_m^{S_k}:
+\sum_{i\in S_k}M_{ki}\alpha_i=0\right\}.
+$$
+Then $L_k$ is a subgroup of the additive group
+$\Z_m^{S_k}$.
+\end{proposition}
+
+\begin{proof}
+Consider the map
+$$
+f_k:\Z_m^{S_k}\to\Z_m,\qquad
+f_k(\alpha)=\sum_{i\in S_k}M_{ki}\alpha_i.
+$$
+For all $\alpha,\beta\in\Z_m^{S_k}$,
+$$
+f_k(\alpha+\beta)=f_k(\alpha)+f_k(\beta).
+$$
+Thus $f_k$ is a homomorphism of additive groups.
+Since $L_k=\ker f_k$, it follows that
+$L_k$ is an additive subgroup of
+$\Z_m^{S_k}$.
+\end{proof}
+
+
+The construction below associates to each solution $\alpha\in L_k$ of the $k$th equation a solution vertex $q_{k,\alpha}$. The induced subgraph on these solution vertices is edgeless. For each variable $x_i$, there is a Frucht graph $F_m^{(i)}$ with $m$ distinguished vertices $p_{i,t}$ representing variable assignments $x_i=t$, together with the decolouring asymmetric subgraphs. Apart from the internal edges of the Frucht graphs, each solution vertex $q_{k,\alpha}$ is connected to the $|S_k|$ distinguished variable vertices representing the assignments given by the solution $\alpha$.
+
+\begin{definition}[Coloured linear system graph $Y_M$]\label{def:graph}
+For each variable $i$, take a copy $F_m^{(i)}$ of
+the graph $F_m$, with regular orbit
+$$
+\{p_{i,t}:t\in\Z_m\}.
+$$
+Colour all vertices of this copy with a unique colour $c_i$. For each equation $k$, take a new set
+$$
+Q_k=\{q_{k,\alpha}:\alpha\in L_k\},
+$$
+with its own colour $c'_k$, different from every other colour. Include the edges
+\begin{equation}\label{eq:edges}
+q_{k,\alpha}\sim p_{i,t}
+\quad\Longleftrightarrow\quad
+i\in S_k\text{ and }t=\alpha_i.
+\end{equation}
+
+\end{definition}
+
+
+\begin{example}[Three variables over $\Z_3$]\label{ex:z3-threevars}
+Consider the homogeneous system
+$$
+M=\begin{pmatrix}1&1&1\end{pmatrix}
+\in M_{1\times 3}(\Z_3),
+\qquad x_1+x_2+x_3=0.
+$$
+The support of the unique row is $S_1=\{1,2,3\}$,
+and its solution subgroup is
+$$
+L_1=\{(a,b,c)\in\Z_3^3:a+b+c=0\}.
+$$
+Explicitly,
+$$
+\begin{aligned}
+L_1=\{(0,0,0),(0,1,2),(0,2,1),(1,0,2),(1,1,1),(1,2,0),(2,0,1),(2,1,0),(2,2,2)\}.
+\end{aligned}
+$$
+
+The coloured linear system graph $Y_M$ contains three Frucht graphs
+$F_3^{(1)},F_3^{(2)},F_3^{(3)}$, one for each variable.
+Their distinguished regular orbits are
+$$
+P_i=\{p_{i,0},p_{i,1},p_{i,2}\},
+\qquad i=1,2,3.
+$$
+There are also nine solution vertices
+$$
+Q_1=\{q_{1,\alpha}:\alpha\in L_1\}.
+$$
+Each solution vertex $q_{1,(a,b,c)}$ is adjacent
+to precisely the vertices given by the variable assignments $x_1=a$, $x_2=b$, $x_3=c$:
+$$
+p_{1,a},\qquad p_{2,b},\qquad p_{3,c}.
+$$
+For example,
+$$
+q_{1,(0,1,2)}
+\sim p_{1,0},\ p_{2,1},\ p_{3,2}.
+$$
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=0.78cm,y=0.78cm,
+  orbit/.style={circle,draw=black,fill=black,text=white,
+    minimum size=24pt,inner sep=0pt,font=\scriptsize},
+  eqv/.style={rectangle,draw=black,fill=white,line width=0.65pt,
+    minimum width=24pt,minimum height=17pt,inner sep=1pt,
+    font=\scriptsize},
+  incidence/.style={black!65,line width=0.45pt,line cap=round},
+  groupbox/.style={draw=black!65,dashed,rounded corners=4pt,
+    dash pattern=on 3pt off 2.5pt}
+]
+
+% The nine orbit vertices are grouped by their variable gadget.
+\foreach \a/\yy in {0/3.15,1/0,2/-3.15}{
+  \coordinate (p1\a) at (-7.7,\yy);
+  \coordinate (p3\a) at ( 7.7,\yy);
+}
+\foreach \b/\xx in {0/-3.1,1/0,2/3.1}{
+  \coordinate (p2\b) at (\xx,7.7);
+}
+
+% Deliberately non-collinear placement of the nine equation vertices.
+% Every nonincident equation vertex has positive clearance from each edge.
+\coordinate (q000) at (-1.7381,5.2474);
+\coordinate (q012) at (-0.9627,3.9307);
+\coordinate (q021) at (3.9603,3.0207);
+\coordinate (q102) at (-2.0143,1.1246);
+\coordinate (q111) at (-0.2255,-0.6487);
+\coordinate (q120) at (1.9125,0.3530);
+\coordinate (q201) at (-3.0392,-2.0827);
+\coordinate (q210) at (0.8740,-3.4165);
+\coordinate (q222) at (3.1206,-2.5911);
+
+% Frucht-gadget regions (their omitted internal edges are not shown).
+\draw[groupbox] (-8.65,-4.08) rectangle (-6.65,4.08);
+\draw[groupbox] (-4.05,6.78) rectangle (4.05,8.58);
+\draw[groupbox] ( 6.65,-4.08) rectangle (8.65,4.08);
+\node at (-7.7,4.55) {$F_3^{(1)}$};
+\node at (0,9.03) {$F_3^{(2)}$};
+\node at (7.7,4.55) {$F_3^{(3)}$};
+
+% ALL 27 INCIDENCE EDGES are straight and drawn behind the vertices.
+% A point q_{abc} is connected exactly to p_{1,a}, p_{2,b}, p_{3,c}.
+\draw[incidence] (p10) -- (q000);
+\draw[incidence] (p20) -- (q000);
+\draw[incidence] (p30) -- (q000);
+\draw[incidence] (p10) -- (q012);
+\draw[incidence] (p21) -- (q012);
+\draw[incidence] (p32) -- (q012);
+\draw[incidence] (p10) -- (q021);
+\draw[incidence] (p22) -- (q021);
+\draw[incidence] (p31) -- (q021);
+\draw[incidence] (p11) -- (q102);
+\draw[incidence] (p20) -- (q102);
+\draw[incidence] (p32) -- (q102);
+\draw[incidence] (p11) -- (q111);
+\draw[incidence] (p21) -- (q111);
+\draw[incidence] (p31) -- (q111);
+\draw[incidence] (p11) -- (q120);
+\draw[incidence] (p22) -- (q120);
+\draw[incidence] (p30) -- (q120);
+\draw[incidence] (p12) -- (q201);
+\draw[incidence] (p20) -- (q201);
+\draw[incidence] (p31) -- (q201);
+\draw[incidence] (p12) -- (q210);
+\draw[incidence] (p21) -- (q210);
+\draw[incidence] (p30) -- (q210);
+\draw[incidence] (p12) -- (q222);
+\draw[incidence] (p22) -- (q222);
+\draw[incidence] (p32) -- (q222);
+
+% Draw the nine equation vertices OVER their incident edge ends.
+\node[eqv] at (q000) {$q_{000}$};
+\node[eqv] at (q012) {$q_{012}$};
+\node[eqv] at (q021) {$q_{021}$};
+\node[eqv] at (q102) {$q_{102}$};
+\node[eqv] at (q111) {$q_{111}$};
+\node[eqv] at (q120) {$q_{120}$};
+\node[eqv] at (q201) {$q_{201}$};
+\node[eqv] at (q210) {$q_{210}$};
+\node[eqv] at (q222) {$q_{222}$};
+
+% Draw all regular-orbit vertices after the edges.
+\foreach \a/\yy in {0/3.15,1/0,2/-3.15}{
+  \node[orbit] at (p1\a) {$p_{1,\a}$};
+  \node[orbit] at (p3\a) {$p_{3,\a}$};
+}
+\foreach \b/\xx in {0/-3.1,1/0,2/3.1}{
+  \node[orbit] at (p2\b) {$p_{2,\b}$};
+}
+
+% Legend.
+\node[orbit] at (-5.35,-5.20) {};
+\node[anchor=west,font=\scriptsize] at (-4.98,-5.20)
+  {\,\,variable assignment vertex};
+\node[eqv] at (1.65,-5.20) {};
+\node[anchor=west,font=\scriptsize] at (2.20,-5.20)
+  {solution vertex};
+\end{tikzpicture}
+\caption{The graph for $x_1+x_2+x_3=0$ over $\Z_3$. The dashed regions
+indicate the three differently coloured variable graphs. Only their
+distinguished assignment orbits and the nine equation vertices of a fourth
+colour are shown. Each $q_{abc}$ is joined to $p_{1,a},p_{2,b},p_{3,c}$.}
+\label{fig:z3-threevars}
+\end{figure}
+
+The corresponding solution group is
+\begin{align*}
+\Gamma_3(M)
+&=\left\langle g_1,g_2,g_3\ \middle|\
+g_i^3=e,\ [g_i,g_j]=e\ (i<j),\ g_1g_2g_3=e\right\rangle\\
+&\cong\Z_3^2.
+\end{align*}
+In this example $G^+(Y_M)$ is classical:
+$$
+G^+(Y_M)\cong \widehat{\Gamma_3(M)}\cong \Z_3^2.
+$$
+The acting group can be identified with $L_1$ via the isomorphism
+$$
+\Z_3^2\longrightarrow L_1,\qquad
+(a,b)\longmapsto(a,b,-a-b).
+$$
+For $\tau=(a,b,c)\in L_1$, where $a+b+c=0$,
+$t\in\Z_3$, and $\alpha\in L_1$, the action is given by
+\begin{align*}
+p_{1,t}&\longmapsto p_{1,t+a},&
+p_{2,t}&\longmapsto p_{2,t+b},\\
+p_{3,t}&\longmapsto p_{3,t+c},&
+q_{1,\alpha}&\longmapsto q_{1,\alpha+\tau}.
+\end{align*}
+Write $\tau_i$ for the $i$th component of $\tau$. An auxiliary vertex
+on the branch for the ordered pair $(t,t+d)$ in the $i$th gadget
+goes to the same position on the branch for
+$(t+\tau_i,t+d+\tau_i)$. Thus the action above specifies the image
+of every vertex.
+
+For example, $\tau=(1,0,2)$ sends $q_{1,(0,0,0)}$ to $q_{1,(1,0,2)}$.
+If $q_{1,\alpha}\sim p_{i,\alpha_i}$, then
+$$
+q_{1,\alpha+\tau}\sim p_{i,\alpha_i+\tau_i},
+$$
+so the incidence relation is preserved. The action on the
+nine equation vertices is regular.
+\end{example}
+
+\begin{theorem}[Modular graph-realisation theorem]\label{thm:sufficient}
+For every \(M\in M_{r\times n}(\Z_m)\), the coloured graph \(Y_M\) of Definition~\ref{def:graph} satisfies
+\begin{equation}\label{eq:target}
+ G^+(Y_M)\cong\widehat{\Gamma_m(M)}
+\end{equation}
+as compact quantum groups.  Consequently, there exists a finite, simple, undirected, uncoloured graph with the same quantum automorphism group.
+\end{theorem}
+
+The incidence relations give a map from the full group algebra to
+the graph algebra. The action constructed in Section~\ref{sec:inverse}
+gives its inverse. In the vacuous case $n=r=0$ the solution group is
+trivial, the empty magic matrix has universal unital algebra $\mathbb C$,
+and the one-vertex graph gives the ordinary graph realisation.
+
+\subsection{Solution-group generators in the graph algebra}\label{sec:forwards}
+Put \(A=C(G^+(Y_M))\).  Because the colours distinguish every variable gadget and every equation set, the fundamental magic unitary has block form
+\begin{equation}\label{eq:U}
+ U=\bigoplus_{i=1}^nV^{(i)}\oplus\bigoplus_{k=1}^rQ^{(k)}.
+\end{equation}
+The variable block $V^{(i)}$ acts on the entire $i$th cyclic gadget, and the equation block $Q^{(k)}$ acts on the local solutions of row $k$. Their coefficients form the matrices
+\begin{align*}
+(V^{(i)}_{xy})_{x,y\in V(F_m^{(i)})}
+&\in M_{|V(F_m^{(i)})|}(A),\\
+(Q^{(k)}_{\beta\alpha})_{\alpha,\beta\in L_k}&
+\in M_{|L_k|}(A).
+\end{align*}
+\begin{lemma}[Spectral generators from the entire cyclic gadget]\label{lem:variable}
+For each variable \(i\) there are orthogonal projections \(E_i(t)\in A\), \(t\in \Z_m\), summing to one, such that
+\begin{align}
+ V^{(i)}_{p_{i,s},p_{i,t}}&=E_i(s-t),\label{eq:regularE}\\
+ V^{(i)}_{xy}&=\sum_{\substack{a\in \Z_m\\x=a\cdot y}}E_i(a)
+ &&(x,y\in V(F_m^{(i)})).\label{eq:fullE}
+\end{align}
+Moreover, with \(\omega=e^{2\pi i/m}\), the element
+\begin{equation}\label{eq:Gdef}
+ G_i=\sum_{t\in \Z_m}\omega^t E_i(t)
+\end{equation}
+is a group-like unitary satisfying \(G_i^m=1\).
+\end{lemma}
+\begin{proof}
+The diagonal block of $Ud=dU$ for colour $c_i$ is the internal adjacency
+relation for $F_m^{(i)}$. By Lemma~\ref{lem:frucht} it induces a
+unital $*$-homomorphism $\pi_i:C(\Z_m)\to A$. It preserves coproducts:
+the fundamental coefficients of $C(G^+(F_m))=C(\Z_m)$ generate that
+algebra, and their images form the corepresentation block $V^{(i)}$.
+In the coproduct sum all intermediate vertices outside its colour
+have zero coefficient. For the character $\chi(t)=\omega^t$ this gives
+$G_i=\pi_i(\chi)$ and $\Delta(G_i)=G_i\otimes G_i$.
+
+Let $E_i(a)=\pi_i(\delta_a)$.
+The coefficient for $y\mapsto x$ is the indicator of
+$\{a:x=a\cdot y\}$ on the whole vertex set. Its image is
+\eqref{eq:fullE}, which restricts to \eqref{eq:regularE} on the
+regular orbit. Orthogonality gives $G_i^m=1$ and Fourier inversion
+gives $E_i(t)=m^{-1}\sum_{s=0}^{m-1}\omega^{-st}G_i^s$, also
+when some $E_i(t)$ vanish.
+
+\end{proof}
+
+Fix an equation \(k\) and suppress its superscript temporarily.  Write \(S=S_k\), \(L=L_k\), and \(Q=(Q_{\beta\alpha})_{\alpha,\beta\in L}\), indexing a matrix entry by \emph{row \(\beta\), column \(\alpha\)}.  For \(i\in S\), let \(B_i\) be the incidence matrix from vertices of \(F_m^{(i)}\) to equation vertices, with \((B_i)_{x,\alpha}=1\) precisely when \(x=p_{i,\alpha_i}\).  The incidence block of $Ud=dU$ from colour $c_i$ to colour $c_k^\prime$ is $V^{(i)}B_i=B_iQ$, hence
+\begin{equation}\label{eq:marginals}
+ E_i(s-\alpha_i)
+ =\sum_{\substack{\beta\in L\\\beta_i=s}}Q_{\beta\alpha}
+ \qquad(\alpha\in L,\ s\in \Z_m).
+\end{equation}
+
+\begin{lemma}[Incidence forces commutativity and the row relation]\label{lem:incidence}
+For every equation \(k\), its variable generators \(G_i\), \(i\in S_k\), commute; they satisfy \(\prod_{i\in S_k}G_i^{a_{ki}}=1\).  Moreover every coefficient of the equation magic unitary is determined by these generators:
+\begin{equation}\label{eq:Qforced}
+ Q^{(k)}_{\beta\alpha}
+ =\prod_{i\in S_k}E_i(\beta_i-\alpha_i)
+ \qquad(\alpha,\beta\in L_k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed \(\alpha\), the right-hand side of \eqref{eq:marginals} is a sum of selected members of the same orthogonal family \(\{Q_{\beta\alpha}:\beta\in L\}\).  Hence all the projections \(E_i(t)\), \(i\in S\), \(t\in \Z_m\), commute with one another, giving \([G_i,G_j]=1\).
+
+Set \(P(t)=\prod_{i\in S}E_i(t_i)\), \(t\in \Z_m^S\).  Multiplying \eqref{eq:marginals} across all \(i\in S\), and using orthogonality of the \(Q_{\beta\alpha}\), yields
+\begin{equation}\label{eq:P=Q}
+ P(t)=
+ \begin{cases}
+ Q_{\alpha+t,\alpha},&t\in L,\\
+ 0,&t\notin L.
+ \end{cases}
+\end{equation}
+Indeed, every term in the product vanishes unless it uses the same \(\beta\) at each step; that \(\beta\) must equal \(\alpha+t\), and is in \(L\) precisely when \(t\in L\).  This also covers \(S=\varnothing\), for which \(L\) consists of the empty tuple and \(Q=(1)\).
+
+Since \(L\) is the kernel of the linear form \(f_k(t)=\sum_{i\in S}a_{ki}t_i\), spectral calculus and \eqref{eq:P=Q} give
+\begin{align*}
+ \prod_{i\in S}G_i^{a_{ki}}
+ &=\sum_{t\in \Z_m^S}\omega^{f_k(t)}P(t)
+ =\sum_{t\in L}P(t)\\
+ &=\sum_{\beta\in L}Q_{\beta\alpha}=1.
+\end{align*}
+Taking \(t=\beta-\alpha\) in \eqref{eq:P=Q} gives \eqref{eq:Qforced}.
+\end{proof}
+
+For a singleton support with row $a x_i=0$, put $d_0=\gcd(a,m)$.
+Then $L=(m/d_0)\Z_m$ and \eqref{eq:marginals} at $\alpha=0$
+forces $E_i(t)=0$ outside $L$. Hence $G_i^{d_0}=1$, exactly the
+joint order relation imposed by $G_i^a=G_i^m=1$. A unit coefficient
+forces $G_i=1$. For several variables the same marginal is an empty
+sum whenever $s$ is unattained by the $i$th coordinate of $L$.
+A zero row contributes one fixed vertex of its own colour, and a
+variable absent from all supports retains its cyclic gadget with no
+incidence condition.
+
+By Lemmas~\ref{lem:variable}--\ref{lem:incidence}, the $G_i$
+satisfy all defining relations of $\Gamma_m(M)$.
+
+Thus there is a \(*\)-homomorphism
+\begin{equation}\label{eq:Psi}
+ \Psi:C^*(\Gamma_m(M))\longrightarrow A,
+ \qquad\Psi(g_i)=G_i.
+\end{equation}
+Equations \eqref{eq:fullE} and \eqref{eq:Qforced} express every
+coefficient of $U$ in terms of the $E_i(t)$, hence in terms of
+the $G_i$. Thus $\Psi$ is onto.
+
+\subsection{The solution-group action on the full graph}\label{sec:inverse}
+Now start independently in \(B=C^*(\Gamma_m(M))\), with the canonical group elements \(g_i\).  Set
+\begin{equation}\label{eq:ei}
+ e_i(t)=\frac1m\sum_{s=0}^{m-1}\omega^{-st}g_i^s.
+\end{equation}
+The \(e_i(t)\) are orthogonal projections summing to one, and \(g_i=\sum_t\omega^t e_i(t)\).
+
+\begin{lemma}[Magic unitaries on the variable gadgets]\label{lem:W}
+For every variable \(i\), the formula
+\begin{equation}\label{eq:W}
+ W^{(i)}_{xy}=\sum_{\substack{t\in \Z_m\\x=t\cdot y}}e_i(t)
+ \qquad(x,y\in V(F_m^{(i)}))
+\end{equation}
+defines a magic unitary preserving the \emph{complete} adjacency matrix of \(F_m^{(i)}\).  On the distinguished orbit it satisfies
+\(W^{(i)}_{p_{i,s},p_{i,t}}=e_i(s-t)\).
+\end{lemma}
+\begin{proof}
+For each fixed \(t\in \Z_m\), the matrix \(\bigl(\mathbf1_{x=t\cdot y}\bigr)_{x,y}\) is the permutation matrix of an ordinary graph automorphism of \(F_m^{(i)}\).  The spectral projections \(e_i(t)\) are mutually orthogonal and sum to one, so their weighted sum \eqref{eq:W} is a magic unitary.  It commutes with the internal adjacency matrix because each permutation matrix does.  The restriction to the regular orbit is immediate.
+\end{proof}
+
+For each equation \(k\) define, for \(\alpha,\beta\in L_k\),
+\begin{equation}\label{eq:T}
+ T^{(k)}_{\beta\alpha}
+ =\prod_{i\in S_k}e_i(\beta_i-\alpha_i).
+\end{equation}
+The products are well defined because all the \(g_i\) in a fixed equation commute.
+
+\begin{lemma}[The equation blocks are magic]\label{lem:T}
+Each \(T^{(k)}\) is a magic unitary.
+\end{lemma}
+\begin{proof}
+Write \(S=S_k\), \(L=L_k\), and \(P_k(t)=\prod_{i\in S}e_i(t_i)\).  The \(P_k(t)\) are mutually orthogonal projections whose sum over \(\Z_m^S\) is \(1\).  By the defining row relation,
+\[
+ \prod_{i\in S}g_i^{a_{ki}}=1.
+\]
+Multiply by \(P_k(t)\).  On its range, the left side is the scalar \(\omega^{\sum_i a_{ki}t_i}\).  Hence
+\[
+ \bigl(\omega^{\sum_i a_{ki}t_i}-1\bigr)P_k(t)=0.
+\]
+Since \(\omega\) is primitive, \(P_k(t)=0\) whenever \(t\notin L\).  Thus
+\(\sum_{t\in L}P_k(t)=1\).
+
+For fixed \(\alpha\in L\), the map \(\beta\mapsto\beta-\alpha\) permutes \(L\), so \(\sum_{\beta\in L}T_{\beta\alpha}=1\) and the terms are orthogonal.  The row calculation is identical, using \(\alpha\mapsto\beta-\alpha\).  All entries are projections.  Therefore \(T\) is magic, including if \(L\) has only one element.
+\end{proof}
+
+\begin{lemma}[All incidence relations, including auxiliary vertices]\label{lem:B}
+For each incidence matrix \(B_i\) between \(F_m^{(i)}\) and \(Q_k\), \(i\in S_k\),
+\begin{equation}\label{eq:intertwineB}
+ W^{(i)}B_i=B_iT^{(k)}.
+\end{equation}
+Consequently the block-diagonal magic unitary
+\[
+ W=\bigoplus_i W^{(i)}\oplus\bigoplus_kT^{(k)}
+\]
+commutes with the complete adjacency matrix of \(Y_M\).
+\end{lemma}
+\begin{proof}
+Fix \(\alpha\in L_k\).  At a distinguished vertex \(p_{i,s}\), the left-hand side of \eqref{eq:intertwineB} is
+\[
+ (W^{(i)}B_i)_{p_{i,s},\alpha}
+ =W^{(i)}_{p_{i,s},p_{i,\alpha_i}}
+ =e_i(s-\alpha_i).
+\]
+The right-hand side is
+\begin{align*}
+ (B_iT^{(k)})_{p_{i,s},\alpha}
+ &=\sum_{\substack{\beta\in L_k\\\beta_i=s}}T^{(k)}_{\beta\alpha}\\
+ &=\sum_{\substack{t\in L_k\\t_i=s-\alpha_i}}P_k(t)
+ =e_i(s-\alpha_i).
+\end{align*}
+For the last equality, expand \(e_i(s-\alpha_i)\) by multiplying with the complete spectral resolutions of the other variables, then use the vanishing of \(P_k(t)\) outside \(L_k\).
+
+If \(x\) is an auxiliary vertex of the Frucht gadget, then \((B_iT)_{x,\alpha}=0\).  The other side is also zero: the regular orbit \(\{p_{i,t}\}\) is invariant under every classical translation, so \(W^{(i)}_{x,p_{i,t}}=0\) for every \(t\).  This proves \eqref{eq:intertwineB} at \emph{all} gadget vertices.
+
+The adjacency matrix of \(Y_M\) is symmetric.  To check the transposed incidence block, use the unitarity of the magic matrices: \(W^{(i)}B_i=B_iT^{(k)}\) implies \(B_i(T^{(k)})^*=(W^{(i)})^*B_i\); taking adjoints gives \(T^{(k)}B_i^{\mathsf T}=B_i^{\mathsf T}W^{(i)}\), exactly the required reverse block relation.  Internal gadget blocks commute by Lemma~\ref{lem:W}; equation blocks have no internal edges; all other off-diagonal blocks are zero.  Thus \(Wd=dW\) globally.
+\end{proof}
+
+Universality of the coloured graph yields a \(*\)-homomorphism
+\begin{equation}\label{eq:Phi}
+ \Phi:A\longrightarrow C^*(\Gamma_m(M)),
+ \qquad\Phi(U_{xy})=W_{xy}.
+\end{equation}
+
+\begin{proposition}[No unwanted relations]\label{prop:inverse}
+The maps \(\Psi\) from \eqref{eq:Psi} and \(\Phi\) from \eqref{eq:Phi} are mutually inverse \(*\)-isomorphisms.
+\end{proposition}
+\begin{proof}
+On the cyclic spectral projections \(E_i(t)=V^{(i)}_{p_{i,t},p_{i,0}}\), the definition of \(\Phi\) gives \(\Phi(E_i(t))=e_i(t)\).  Therefore
+\[
+ (\Phi\circ\Psi)(g_i)
+ =\sum_{t\in \Z_m}\omega^t\Phi(E_i(t))
+ =\sum_{t\in \Z_m}\omega^t e_i(t)=g_i.
+\]
+Thus $\Phi\circ\Psi=\id_{C^*(\Gamma_m(M))}$. Since $\Psi$ is surjective,
+this makes $\Phi$ and $\Psi$ inverse isomorphisms.
+\end{proof}
+
+
+\subsection{Coproduct and removal of vertex colours}\label{sec:hopf}
+The isomorphism in Proposition~\ref{prop:inverse} sends the canonical
+group unitary $g_i$ to $G_i$, which is group-like by Lemma~\ref{lem:variable}.
+Consequently the inverse maps
+intertwine the coproducts on generators. This gives \eqref{eq:target}.
+Only the vertices of $Y_M$ carry colours. Apply the construction
+of \cite[Definition~4.6]{vdBRS2025} to this finite vertex-coloured
+graph, including any isolated vertices. Theorem~4.7 there preserves
+the coproduct, and Corollary~4.8(d) gives
+\[
+ G^+(\operatorname{dc}(Y_M))\cong G^+(Y_M)\cong\widehat{\Gamma_m(M)} .
+\]
+This proves Theorem~\ref{thm:sufficient}. Corollary~\ref{cor:necessary}
+gives the reverse implication in Theorem~\ref{thm:main}.
+
+\subsection{Examples and scope}\label{sec:discussion}
+\begin{remark}[Finite abelian groups]\label{cor:abelian}
+Theorem~8.4 of \cite{vdBRS2025} shows that every finite classical group
+is the full quantum automorphism group of a finite graph. The finite
+abelian case illustrates the modular characterisation. Write
+$H=\mathbb Z_{n_1}\times\cdots\times\mathbb Z_{n_k}$ with $n_i\geq2$
+and take $m\geq2$ divisible by each $n_i$. Over $\mathbb Z_m$ the system
+\[
+ n_i x_i=0\quad(1\leq i\leq k),\qquad
+ x_1+\cdots+x_k-y=0
+\]
+has homogeneous solution group $H$: the first equations, together with
+the order-$m$ relations, impose $g_i^{n_i}=1$, while the last imposes
+commutativity and determines the generator corresponding to $y$ as the
+product of the $g_i$. Eliminating this generator leaves precisely the
+presentation of $H$. The trivial group is realised by the one-vertex
+graph. By contrast, the finite abelian binary solution groups are
+precisely the elementary abelian $2$-groups.
+\end{remark}
+
+\begin{example}[A cyclic group]
+The equation-free system with one variable over $\Z_m$ gives $\Z_m$.
+The graph is the cyclic Frucht graph $F_m$, with symmetry group
+$\Z_m\cong\widehat{\Z_m}$.
+\end{example}
+
+\begin{example}[A Klein four-group]
+Over \(\Z/2\Z\), the equation \(x+y+z=0\) gives \(\Gamma_2(M)\cong \Z_2^2\).  The variable gadgets are three copies of \(K_2\).  The equation vertices are indexed by $L=\{(0,0,0),(1,1,0),(1,0,1),(0,1,1)\}$. Their incidence imposes both commutativity and the single product relation \(g_xg_yg_z=1\).  These are the variable and equation blocks of \cite[Definition~3.8 and Theorem~3.18]{vdBRS2025}.
+\end{example}
+
+\begin{example}[The mixed-order free product]
+Over \(\Z/15\Z\), the system
+\[
+ 3x=0,\qquad 5y=0
+\]
+has homogeneous solution group \(\langle a,b\mid a^3=b^5=1\rangle=\Z_3*\Z_5\).  Its graph contains two cyclic Frucht gadgets and two equation blocks, but no incidence equation that couples the variables.  The quantum automorphism group is therefore \(\widehat{\Z_3*\Z_5}\), while the abelianisation is \(\Z_3\times \Z_5\).  This illustrates why allowing composite moduli is materially more general than restricting to \(\mathbb F_2\).
+\end{example}
+
+For comparison, Roberson and Schmidt identify the full quantum
+automorphism group of a coloured graph associated with a binary
+system \cite[Theorem~3.8]{RobersonSchmidt2022}. The ordinary graph realisation
+in \cite[Corollary~5.5]{vdBRS2025} also uses binary systems.
+For prime-field constraints, Verdon relates operator solutions to
+quantum isomorphisms between a system graph and its homogenisation
+\cite[\S7.5.2]{Verdon}. Coladangelo--Stark and Slofstra--Zhang study
+operator solutions over cyclic moduli
+\cite{ColadangeloStark,SlofstraZhang}. Theorem~\ref{thm:main}
+concerns the full quantum automorphism group of one ordinary graph
+and includes a converse starting from a given Frucht dual.
+
+\section{Obstructions to the Frucht property}\label{sec:obstructions}
+\subsection{An action and the full quantum automorphism group}
+The classical subgroup of a full group-dual realisation will be used
+repeatedly. For a faithful action the coefficients need only generate
+$C^*(\G)$, as in Section~\ref{sec:preliminaries}.
+
+Abelianising the two algebras under a full identification gives
+\begin{equation}\label{eq:na-classical-part}
+ G^+(X)\cong\hG\quad\Longrightarrow\quad
+ C(G(X))\cong C^*(\G_{\mathrm{ab}}).
+\end{equation}
+Indeed, commuting the canonical group unitaries gives the full
+group algebra of $\G/[\G,\G]$. Commuting the fundamental graph
+coefficients gives the algebra of functions on the classical
+automorphism group. In particular $G(X)\cong\widehat{\G_{\mathrm{ab}}}$.
+For finite $\G$ the two finite groups $G(X)$ and $\G_{\mathrm{ab}}$
+have the same order. For perfect $\G$ the graph is asymmetric.
+
+For an action on $X$, use the support subgroup of each orbit as in
+Section~\ref{sec:magic-representations}. Label the vertex set
+$V(X)=\bigsqcup_{i=1}^r\{i\}\times\widehat H_i$. Distinct orbits can
+have the same associated subgroup. With this choice of labels,
+\begin{equation}\label{eq:na-block-convention}
+ v_{(i,\alpha),(i,\beta)}=p_{H_i,\alpha\beta^{-1}},
+ \qquad \alpha,\beta\in\widehat H_i;
+\end{equation}
+entries between different blocks are zero. Fourier inversion and the
+coefficient separation argument in Proposition~\ref{prop:rigidity}
+show that the action is faithful precisely when $\langle H_1,\ldots,H_r\rangle=\G$.
+
+\begin{lemma}[Compatible character rotations]\label{lem:na-translations}
+For an action as in \eqref{eq:na-block-convention}, choose one
+character $\chi_i\in\widehat H_i$ per orbit, subject to
+\begin{equation}\label{eq:na-compatible-blocks}
+ \chi_i|_{H_i\cap H_j}=\chi_j|_{H_i\cap H_j}\qquad(1\le i,j\le r).
+\end{equation}
+The map $\tau(i,\alpha)=(i,\chi_i\alpha)$ is a classical automorphism
+of $X$. It embeds the group of compatible character families into $G(X)$.
+\end{lemma}
+\begin{proof}
+For vertices $x=(i,\alpha)$ and $y=(j,\beta)$ the product
+$v_{\tau(x),x}v_{\tau(y),y}=p_{H_i,\chi_i}p_{H_j,\chi_j}$ is
+nonzero by Lemma~\ref{lem:intersection}. Lemma~\ref{lem:orbitals}
+then gives $d_{\tau(x),\tau(y)}=d_{x,y}$. Composition multiplies
+characters, and the image of the trivial character vertex in each
+block determines $\chi_i$. Repeated occurrences of the same subgroup
+receive the same character by \eqref{eq:na-compatible-blocks}.
+\end{proof}
+
+\begin{lemma}[Passing to a quotient action]\label{lem:na-quotient-action}
+A group quotient map $q:\G\twoheadrightarrow Q$ sends a faithful
+$\hG$-action on $X$ to a faithful $\widehat Q$-action on $X$.
+\end{lemma}
+\begin{proof}
+Apply $C^*(q)$ to each coefficient of $v$. The magic, coproduct and
+adjacency relations are preserved. Since $C^*(q)$ is onto, the new
+coefficients generate $C^*(Q)$. The orbit blocks in the new action
+are determined afresh and can refine the original ones.
+\end{proof}
+
+\subsection{The Banica--McCarthy argument for \texorpdfstring{$S_3$}{S3}}
+
+\begin{proposition}\label{prop:na-s3}
+Every faithful $\widehat{S_3}$-action on a finite graph $X$ forces
+$|G(X)|\ge4$. Hence $\widehat{S_3}$ does not have the Frucht property.
+\end{proposition}
+\begin{proof}
+The three transposition subgroups and $A_3$ are the nontrivial
+abelian subgroups of $S_3$. Distinct ones intersect trivially, so
+the mixed orbitals between distinct subgroup families are total
+by Lemma~\ref{lem:intersection}. Faithfulness requires at least
+two distinct nontrivial subgroups. By Lemma~\ref{lem:na-translations}
+their characters rotate the families independently, yielding at
+least four classical automorphisms. A full realisation would give
+exactly two by \eqref{eq:na-classical-part}, since $(S_3)_{\rm ab}
+\cong\Z_2$.
+\end{proof}
+
+One can also keep the distinct occurring subgroups as free factors.
+Their free product is infinite and the same orbitals give a faithful
+action of its dual, as proved below. The numerical classical bound
+has a further use when the action was obtained from a quotient.
+
+\begin{corollary}\label{cor:na-s4}
+The dual of $S_4$ does not have the Frucht property.
+\end{corollary}
+\begin{proof}
+The action on the three partitions of four letters into pairs gives
+$S_4/V_4\cong S_3$. A faithful action of $\widehat{S_4}$ therefore
+induces a faithful $\widehat{S_3}$-action, forcing $|G(X)|\ge4$.
+But $(S_4)_{\rm ab}\cong\Z_2$, contradicting
+\eqref{eq:na-classical-part} for a full realisation.
+\end{proof}
+
+\subsection{Motivating examples from total mixed orbitals}\label{sec:motivate}
+The following examples repair the proof of \cite[Theorem~6.5]{BanicaMcCarthy2021}.
+For $A_4$ the maximal abelian subgroups are its normal Klein four-group
+and the four cyclic groups of order three. Distinct ones meet trivially.
+A faithful action must occupy an order-three family, since the Klein
+subgroup alone cannot generate $A_4$. It must also occupy another
+family. In each family take the subgroup generated by its occurring
+block subgroups. Its characters restrict compatibly to these blocks,
+and the restriction family detects every nontrivial character since
+the blocks generate it. Characters on different families act
+independently by Lemma~\ref{lem:na-translations}. The first family
+therefore gives three rotations and the second at least two. This
+forces at least six classical automorphisms, whereas $(A_4)_{\rm ab}$
+has order three. Thus $\widehat{A_4}$ does not have the Frucht property.
+
+For $A_5$ the centralisers of the
+three nonidentity cycle types are, up to relabelling,
+\begin{equation}\label{eq:pf-a5-centralisers}
+ C((12)(34))=V_4,\qquad C((123))=\langle(123)\rangle,\qquad
+ C((12345))=\langle(12345)\rangle .
+\end{equation}
+For instance an even permutation centralising $(12)(34)$ fixes the
+fifth letter and belongs to the Klein subgroup on the other four.
+For a nonabelian group of order $pq$ with $p<q$ primes, each proper
+nontrivial abelian subgroup has prime order. In all three examples
+distinct maximal abelian groups meet trivially.
+
+\begin{proposition}\label{prop:pf-a5-action}
+Every faithful $\widehat{A_5}$-action on a finite graph $X$ forces
+a nonidentity classical automorphism.
+\end{proposition}
+\begin{proof}
+Choose a nonidentity element $a$ of an occupied block subgroup.
+There is a unique maximal abelian overgroup $A$ of $\langle a\rangle$,
+by \eqref{eq:pf-a5-centralisers}. Choose a character of $A$ detecting
+$a$, restrict it to every block subgroup in $A$, and use the trivial
+character on all other blocks. Subgroups belonging to distinct maximal abelian families have trivial intersection. Lemma~\ref{lem:na-translations} therefore gives the
+required rotation. Since $A_5$ is perfect, a full realisation would have trivial
+classical symmetry by \eqref{eq:na-classical-part}.
+\end{proof}
+
+\begin{corollary}\label{cor:pf-a5-quotient}
+If a perfect discrete group $\G$ maps onto $A_5$, no faithful
+$\hG$-action on a finite graph can have a classically asymmetric
+graph as its underlying graph. In particular $\hG$ is not Frucht.
+\end{corollary}
+\begin{proof}
+The quotient action is faithful by Lemma~\ref{lem:na-quotient-action}.
+Apply Proposition~\ref{prop:pf-a5-action}. Perfectness forces
+asymmetry for a full realisation by \eqref{eq:na-classical-part}.
+\end{proof}
+In particular $2I\cong\mathrm{SL}(2,5)\cong 2\cdot A_5$, the binary
+icosahedral group of order $120$, is perfect and maps onto $A_5$.
+Thus its dual cannot act faithfully on a classically asymmetric graph,
+and cannot be the full quantum automorphism group of any graph.
+This settles both possibilities discussed by Banica and the author
+in \cite[\S6, final two paragraphs]{BanicaMcCarthy2021}.
+\begin{example}\label{ex:pf-free-product}
+For every perfect group $\Lam$, the free product $A_5*\Lam$ is
+perfect and retracts onto $A_5$. Its dual is excluded by
+Corollary~\ref{cor:pf-a5-quotient}.
+\end{example}
+
+\subsection{The CA obstruction from the occurring families}
+
+Call a nonabelian group \emph{CA} if the centraliser of each
+nonidentity element is abelian. Each nonidentity element then
+belongs to just one maximal abelian subgroup, its centraliser.
+
+\begin{proposition}\label{prop:ca-family}
+Suppose $\widehat Q$ acts faithfully on a finite graph and $Q$ is
+finite nonabelian CA. For each maximal abelian group $A$ containing
+a nontrivial block subgroup let
+\[
+ K_A=\langle H_i:1\ne H_i\le A\rangle,\qquad L=\mathop{*}_{A}K_A .
+\]
+Then $\widehat L$ acts faithfully on the same graph with the same
+orbitals, and $\prod_A\widehat K_A$ embeds in its classical
+automorphism group.
+\end{proposition}
+\begin{proof}
+Put each nontrivial $H_i$ in its own family's factor $K_A$ and
+retain the singleton blocks. Within a factor, intersections are
+exactly the old intersections. Across two factors the old and new
+intersections are both trivial. By Lemma~\ref{lem:intersection}
+the lifted Fourier coefficients have the same zero products as the
+original ones. In particular every mixed orbital across families
+is total. The orbital criterion gives an action on the same $X$.
+Its coefficients generate $C^*(L)$ by the definition of $K_A$ and
+Fourier inversion. The natural quotient $L\to Q$ recovers the
+original blocks. Abelianising $L$ gives $\prod_A K_A$; its character
+group acts by the rotations in Lemma~\ref{lem:na-translations}.
+Faithfulness on the families follows because their $H_i$ generate
+the respective $K_A$.
+\end{proof}
+
+At least two factors occur, since the $H_i$ generate the nonabelian
+group $Q$. For nonidentity $a,b$ in different factors the reduced
+length of $(ab)^n$ is $2n$. Hence $L$ is infinite and a graph
+admitting this action has infinite-dimensional quantum automorphism
+algebra. This excludes every finite dual admitting $Q$ as a quotient.
+Independently, the character rotations exclude a full realisation
+with perfect source, even an infinite one. In particular the
+finite obstructions for $A_4,A_5$ and the nonabelian groups of
+order $pq$ follow from the same lift.
+
+\subsection{CCT groups and their commuting subgroups}
+
+\begin{definition}\label{def:na-cct}
+A nonabelian finite group $Q$ is \emph{centre commutative-transitive},
+or \emph{CCT}, if the centraliser
+\[
+ C_Q(a)=\{b\in Q:ab=ba\}
+\]
+is abelian for every $a\notin Z(Q)$. This condition is also called CA
+in some terminology. Here the condition concerns \emph{noncentral}
+elements, not all nonidentity elements.
+\end{definition}
+
+A nonabelian CA group has trivial centre and is CCT. For a CCT
+group the common centre may survive in every factor of the lift.
+
+For example, the dihedral group
+$D_8=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$ is CCT.
+Its centre is $\{1,r^2\}$. The noncentral rotations have centraliser
+$\langle r\rangle$, and a reflection $r^js$ has centraliser
+$\{1,r^2,r^js,r^{j+2}s\}$. These groups are abelian. Nevertheless
+the nonidentity central element $r^2$ has centraliser $D_8$, which
+is nonabelian. This illustrates why the qualification in the
+definition matters.
+
+\begin{lemma}\label{lem:na-maximal-abelian}
+Let $Q$ be a nonabelian finite CCT group and put $Z=Z(Q)$.
+Every noncentral element $a$ belongs to a unique maximal abelian
+subgroup, namely $C_Q(a)$. Every maximal abelian subgroup contains
+$Z$, and distinct maximal abelian subgroups intersect exactly in $Z$.
+\end{lemma}
+
+\begin{proof}
+Every abelian subgroup containing $a\notin Z$ lies in its abelian
+centraliser, proving uniqueness. Maximal abelian subgroups contain $Z$,
+since adjoining $Z$ preserves commutativity. Two such maximal
+subgroups sharing a noncentral element are its centraliser and hence
+coincide.
+\end{proof}
+
+\begin{proposition}[Keeping the abelian pieces separate]\label{prop:na-completion}
+Let $A_1,\ldots,A_s$ be all the maximal abelian subgroups of a
+nonabelian finite CCT group $Q$, and let $Z=Z(Q)$. Form
+\begin{equation}\label{eq:na-central-amalgam}
+ E=(A_1*\cdots*A_s)/
+ \left\langle\!\left\langle
+ j_i(z)j_j(z)^{-1}:z\in Z,\ 1\le i,j\le s
+ \right\rangle\!\right\rangle,
+\end{equation}
+where $j_i$ denotes the inclusion into the free product. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a quotient map $p:E\twoheadrightarrow Q$ that restricts
+to the given inclusion on each factor. Each factor embeds in $E$.
+\item The common copy of $Z$ is central in $E$, and
+\begin{equation}\label{eq:na-free-quotient}
+ E/Z\cong(A_1/Z)*\cdots*(A_s/Z).
+\end{equation}
+\item There is a map $\lambda:Q\to E$ with $p\lambda=\id_Q$ that
+restricts to a homomorphism on every abelian subgroup of $Q$.
+\item If $a\in A_i\setminus Z$ and $b\in A_j\setminus Z$ with
+$i\ne j$, then $\lambda(a)\lambda(b)$ has infinite order.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The inclusions $A_i\to Q$ agree on $Z$ and cover $Q$, hence give a
+quotient map $p:E\to Q$. As $p$ restricts to the original inclusion on
+each factor, the maps $A_i\to E$ are injective. The shared copy of $Z$
+commutes with every factor and so is central. Killing it leaves precisely
+the internal relations of the quotients $A_i/Z$ and no relations between
+different factors. This gives \eqref{eq:na-free-quotient} by the
+universal property of the free product.
+
+Define $\lambda$ by the common inclusion on $Z$, and elsewhere by the
+inclusion of the unique maximal abelian group containing the element.
+Its restriction to any abelian subgroup is a homomorphism and
+$p\lambda=\id$. For $a,b$ as in (iv), their cosets are nonidentity
+letters in distinct factors of $E/Z$. Every positive power of their
+product is reduced and nonempty \cite[Chapter~I]{Serre1980Trees}.
+Thus $\lambda(a)\lambda(b)$ has infinite order in $E$.
+\end{proof}
+
+For $Q=S_3$ this completion has four factors, one for each maximal
+abelian subgroup. The action-specific free product in
+Proposition~\ref{prop:ca-family} uses just the occupied groups.
+
+\subsection{Lifting the local relations}
+
+The construction just made can be used because both solution-group
+relations and the Fourier-block product test only involve commuting
+subgroups. The following lemma records both uses, with the maps made
+explicit. It will also be applied to $A_7$ in the next section.
+
+\begin{lemma}[Lifting commuting subgroups]\label{lem:na-local-lift}
+Let $p:E\twoheadrightarrow Q$ be a quotient map, and let $S\subseteq Q$
+contain $1$ and be closed under inversion and multiplication of
+commuting elements. Suppose that $\lambda:S\to E$ satisfies
+\begin{equation}\label{eq:na-local-lift-laws}
+ \lambda(1)=1,\qquad p\lambda(a)=a,\qquad
+ \lambda(ab)=\lambda(a)\lambda(b)\quad(ab=ba,\ a,b\in S).
+\end{equation}
+Then the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\G=\Gamma_m(M)$ and $q:\G\twoheadrightarrow Q$ sends every
+defining generator into $S$, then there is a homomorphism
+$s:\G\to E$ satisfying $ps=q$ and
+$s(g_i)=\lambda(q(g_i))$.
+\item If $\widehat Q\curvearrowright X$ is a faithful action whose
+Fourier-block subgroups $H_1,\ldots,H_r$ lie in $S$, then
+\[
+ L=\langle\lambda(H_1),\ldots,\lambda(H_r)\rangle\le E
+\]
+has a faithful dual action on the same graph, lifting the given
+$\widehat Q$-action through $p|_L$.
+\item If the action in (ii) was induced by
+$q:\G\twoheadrightarrow Q$ from an identification
+$G^+(X)\cong\hG$, there is a quotient map $s:\G\twoheadrightarrow L$
+with $ps=q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, whenever $H\le Q$ is abelian and contained in $S$, the laws
+\eqref{eq:na-local-lift-laws} make $\lambda|_H$ a homomorphism. It
+is injective, since applying $p$ recovers each element of $H$.
+Also, commuting elements of $S$ have commuting lifts: applying the
+last law in both orders gives
+$\lambda(a)\lambda(b)=\lambda(ab)=\lambda(ba)=\lambda(b)\lambda(a)$.
+
+For (i), put $a_i=q(g_i)$ and propose $s(g_i)=\lambda(a_i)$.
+The cyclic subgroup generated by $a_i$ lies in $S$, and
+$a_i^m=1$, so $\lambda(a_i)^m=1$. For a support $S_k$ of a row of
+$M$, the elements $a_i$, $i\in S_k$, commute. The subgroup they
+generate lies in $S$, by the closure assumptions. On this subgroup
+$\lambda$ is a homomorphism. Hence their lifts commute, and
+\[
+ \prod_{i\in S_k}\lambda(a_i)^{M_{ki}}
+ =\lambda\left(\prod_{i\in S_k}a_i^{M_{ki}}\right)
+ =\lambda(1)=1.
+\]
+All three types of defining relation of $\Gamma_m(M)$ are therefore
+satisfied. The universal property of its presentation gives $s$.
+Both $ps$ and $q$ send each $g_i$ to $a_i$, so $ps=q$.
+
+For (ii), set $\widetilde H_i=\lambda(H_i)$. The preceding injectivity
+identifies $H_i$ with $\widetilde H_i$. Their intersections are also
+preserved, and both inclusions are worth checking. If
+$h\in H_i\cap H_j$, the single value $\lambda(h)$ belongs to both
+lifted subgroups. Thus
+\[
+ \lambda(H_i\cap H_j)\subseteq\widetilde H_i\cap\widetilde H_j.
+\]
+Conversely, if $x=\lambda(h)=\lambda(k)$ with $h\in H_i$ and
+$k\in H_j$, applying $p$ gives $h=k$. Thus $h\in H_i\cap H_j$ and
+$x\in\lambda(H_i\cap H_j)$. Consequently
+\begin{equation}\label{eq:na-lifted-intersections}
+ \widetilde H_i\cap\widetilde H_j=\lambda(H_i\cap H_j).
+\end{equation}
+
+For $\chi\in\widehat H_i$, define a character on the lifted subgroup by
+\[
+ \widetilde\chi(\lambda(h))=\chi(h)\qquad(h\in H_i).
+\]
+This is well defined and multiplicative because $\lambda|_{H_i}$ is
+an isomorphism onto its image. Replace each Fourier projection by
+\[
+ p_{\widetilde H_i,\widetilde\chi}
+ =\frac1{|H_i|}\sum_{h\in H_i}\overline{\chi(h)}\lambda(h).
+\]
+Using the same vertex labels as before produces a block diagonal
+magic unitary $\widetilde u$ over $C^*(L)$, with zero entries between
+different blocks. It is a corepresentation because each block is the
+regular Fourier corepresentation of the finite abelian group
+$\widetilde H_i$.
+
+By \eqref{eq:na-lifted-intersections}, two transported characters
+agree on an intersection precisely when their original characters
+agree on the original intersection. Lemma~\ref{lem:intersection}
+therefore gives
+\[
+ p_{H_i,\chi}p_{H_j,\eta}=0
+ \quad\Longleftrightarrow\quad
+ p_{\widetilde H_i,\widetilde\chi}
+ p_{\widetilde H_j,\widetilde\eta}=0.
+\]
+Pairs involving an off-block zero coefficient vanish in both
+matrices. Thus all corresponding pairs of coefficients have the
+same vanishing pattern. Lemma~\ref{lem:orbitals} transfers $ud=du$
+to $\widetilde u d=d\widetilde u$, proving graph preservation.
+
+The action is faithful. Indeed, for $h\in H_i$, Fourier inversion gives
+\[
+ \lambda(h)=\sum_{\chi\in\widehat H_i}
+ \chi(h)p_{\widetilde H_i,\widetilde\chi}.
+\]
+The coefficients therefore generate every $\widetilde H_i$ and hence
+$C^*(L)$. Finally, applying $C^*(p|_L)$ to the displayed Fourier
+projection recovers $p_{H_i,\chi}$. This verifies that the action
+lifts the original one. Since the $H_i$ generate $Q$, $p|_L$ is onto.
+
+For (iii), identify $C(G^+(X))$ with $C^*(\G)$. Universality applied
+to $\widetilde u$ gives a surjective homomorphism
+\[
+ \rho:C^*(\G)\longrightarrow C^*(L)
+\]
+sending the fundamental coefficients to those of $\widetilde u$.
+It preserves coproducts: on a fundamental coefficient both sides of
+the coproduct identity equal
+$\sum_z\widetilde u_{vz}\otimes\widetilde u_{zw}$, and these
+coefficients generate the source. Moreover
+\[
+ C^*(p|_L)\rho=C^*(q),
+\]
+since both maps agree on every fundamental coefficient.
+
+A compact-quantum-group morphism between discrete duals is induced
+by a group homomorphism. In this situation this can also be read
+directly from the algebraic Hopf algebras. The map $\rho$ sends
+$\mathbb C\G$ into $\mathbb CL$ and sends a group element to a
+group-like element. The only group-like elements of $\mathbb CL$
+are the elements of $L$: if $v=\sum c_\ell\ell$ and
+$\Delta(v)=v\otimes v$, comparing the coefficients of
+$\ell\otimes k$ for $\ell\ne k$ shows that at most one coefficient
+is nonzero, and the diagonal coefficient and counit then make that
+coefficient equal to one. Thus $\rho(g)=s(g)$ for a group
+homomorphism $s:\G\to L$.
+
+The coefficient image generates $C^*(L)$, so $s$ is onto. More
+explicitly, if $s(\G)$ were a proper subgroup, the coefficient
+functional at an element $\ell\notin s(\G)$, obtained from the
+regular representation of $L$, would vanish on $C^*(s(\G))$ but
+not on $\ell$. That subalgebra could not equal $C^*(L)$.
+The identity of $C^*$-algebra maps above now gives $ps=q$ on group
+elements, as required.
+\end{proof}
+
+\begin{theorem}[The finite CCT quotient obstruction]\label{thm:na-finite-cct}
+Let $\G$ be a finite group with a nonabelian finite CCT quotient $Q$.
+Then $\G$ is not a homogeneous modular solution group, and $\hG$
+does not have the Frucht property.
+\end{theorem}
+
+\begin{proof}
+Use $p:E\to Q$ and $\lambda:Q\to E$ from
+Proposition~\ref{prop:na-completion}. They satisfy
+Lemma~\ref{lem:na-local-lift} with $S=Q$.
+
+Suppose first that $\G=\Gamma_m(M)$ and let $q:\G\twoheadrightarrow Q$
+be the quotient. The lemma gives a homomorphism $s:\G\to E$ sending
+each defining generator to its specified lift. The elements $q(g_i)$
+generate the nonabelian group $Q$. They therefore cannot all lie in
+one maximal abelian subgroup. Since every central element belongs
+to all such subgroups, there must be two generator images
+$a\in A_i\setminus Z$ and $b\in A_j\setminus Z$ with $i\ne j$.
+Both $\lambda(a)$ and $\lambda(b)$ belong to $s(\G)$. Their product
+has infinite order by Proposition~\ref{prop:na-completion}(iv),
+contradicting finiteness of $s(\G)$.
+
+There is also a direct proof of the Frucht assertion. If
+$G^+(X)\cong\hG$, the quotient $q$ induces a faithful
+$\widehat Q$-action. Its abelian block subgroups generate $Q$, so
+their union again contains noncentral elements $a,b$ in different
+maximal abelian subgroups. The lifted group $L$ in
+Lemma~\ref{lem:na-local-lift}(ii) contains
+$\lambda(a)\lambda(b)$ and is therefore infinite. Part (iii)
+would make it a quotient of the finite group $\G$, a contradiction.
+Equivalently, the universal graph algebra $C^*(\G)$ would have an
+infinite-dimensional quotient $C^*(L)$.
+\end{proof}
+
+
+\subsection{Compatible local characters}
+
+The block characters in the $A_5$ argument can be assembled into a
+single function on $A_5$: use a character on one maximal abelian
+subgroup and the trivial character on every other one. Such a
+function is multiplicative on commuting elements, but need not be
+a character of the whole nonabelian group. Additive notation makes
+this distinction convenient to use in linear-system presentations.
+
+\begin{definition}\label{def:pf-local-character}
+For a finite group $Q$, a \emph{compatible local character} is a
+function $f:Q\to\mathbb Q/\Z$ satisfying
+\[
+ f(1)=0,\qquad f(ab)=f(a)+f(b)\quad\text{whenever }ab=ba.
+\]
+Write
+\begin{equation}\label{eq:pf-kernel-set}
+ K(Q)=\{a\in Q:f(a)=0\text{ for every compatible local character }f\}.
+\end{equation}
+\end{definition}
+
+Equivalently, $f$ is a homomorphism on each abelian subgroup, with
+the resulting homomorphisms agreeing on intersections. Every
+character of a finite abelian group has root-of-unity values, so
+the isomorphism
+$\mathbb Q/\Z\to\{z\in\mathbb C:z^n=1\text{ for some }n\ge1\}$,
+$t+\Z\mapsto e^{2\pi it}$, translates this definition into the
+circle-valued characters used in the Fourier projections.
+
+For example, on $S_3$ set $f((12))=\tfrac12+\Z$ and set $f$ equal
+to zero on every other element. This is additive on each cyclic
+subgroup, and hence on every commuting pair. It is not a group
+homomorphism: $(12)(23)$ is a $3$-cycle, whereas
+$f((12))+f((23))=\tfrac12+\Z$. Thus the adjective ``local'' is
+substantive. Perfectness rules out global characters, but does not
+rule out these functions on the group itself.
+
+There is an intrinsic group behind these functions. Take the colimit
+in the category of groups over all inclusions among the abelian
+subgroups of $Q$. In the notation of \cite{Okay} it has presentation
+\begin{equation}\label{eq:N2}
+ N_2(Q)=\langle [a]\ (a\in Q)\mid [a][b]=[ab]\quad(ab=ba)\rangle .
+\end{equation}
+Indeed, giving a homomorphism out of this group is exactly giving
+homomorphisms on the abelian subgroups agreeing on intersections.
+There is an evaluation homomorphism $[a]\mapsto a$ and a set map
+$\nu:Q\to N_2(Q)_{\rm ab}$ sending $a$ to the class of $[a]$.
+Consequently the local characters form
+$\Hom(N_2(Q)_{\rm ab},\mathbb Q/\Z)$ and $K(Q)=\nu^{-1}(0)$:
+the abelianisation is generated by finitely many elements of finite
+order, and characters separate points of a finite abelian group.
+In topological language $N_2(Q)=\pi_1 B(2,Q)$, where the simplices
+of $B(2,Q)$ are tuples of pairwise commuting elements \cite{Okay}.
+
+The amalgam in Section~\ref{sec:amalgam} depends on which block
+subgroups occur in an action. Here all abelian subgroups enter.
+The involution system $U_2(Q)$ in \eqref{eq:pf-u2-presentation}
+uses only involutions and their Klein triples. Their distinct sets
+of local relations are important, for example in
+Proposition~\ref{prop:odd-extra}.
+
+Several properties of $K(Q)$ follow directly from the definition.
+It contains $1$ and is closed under inverses and products of
+commuting elements. For example, $f(a^{-1})=-f(a)$ and
+$f(ab)=0+0=0$ when $a,b\in K(Q)$ commute. It is also invariant
+under conjugation: for $x\in Q$, the function
+$a\mapsto f(xax^{-1})$ is again a compatible local character.
+These observations do not assert that $K(Q)$ is a subgroup; the
+definition does not control products of noncommuting elements.
+
+\begin{proposition}[The perfect quotient obstruction]\label{prop:pf-local-obstruction}
+Let $q:\G\twoheadrightarrow Q$ be a quotient map onto a finite
+group, with $\G$ perfect.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\G=\Gamma_m(M)$, then $q(g_i)\in K(Q)$ for every
+defining generator $g_i$.
+\item If $G^+(X)\cong\hG$, then every Fourier-block subgroup of
+the induced $\widehat Q$-action is contained in $K(Q)$.
+\end{enumerate}
+In either case $K(Q)$ generates $Q$. Thus, if
+$\langle K(Q)\rangle\ne Q$, neither situation is possible.
+\end{proposition}
+
+\begin{proof}
+For (i), fix a compatible local character $f$. Assign to each
+defining generator the element $f(q(g_i))$ of the additive abelian
+group $\mathbb Q/\Z$. The assignment respects the order relation:
+the restriction of $f$ to the cyclic subgroup generated by
+$q(g_i)$ is a homomorphism, and $q(g_i)^m=1$, so
+$m f(q(g_i))=0$.
+
+Commutator relations are automatically satisfied in an abelian
+target. For a support $S_k$ of a row of $M$, the elements
+$q(g_i)$, $i\in S_k$, generate an abelian subgroup of $Q$.
+The function $f$ is a homomorphism on that subgroup, so
+\[
+ \sum_{i\in S_k}M_{ki}f(q(g_i))
+ =f\left(\prod_{i\in S_k}q(g_i)^{M_{ki}}\right)
+ =f(1)=0.
+\]
+Thus every relation of $\Gamma_m(M)$ is respected and the
+assignment extends to a homomorphism
+\[
+ \G\longrightarrow\mathbb Q/\Z.
+\]
+Every commutator is killed by this homomorphism. Since $\G$ is
+perfect, the homomorphism is trivial. In particular,
+$f(q(g_i))=0$ for every $i$. The choice of $f$ was arbitrary,
+which proves $q(g_i)\in K(Q)$.
+
+For (ii), take the faithful quotient action from
+Lemma~\ref{lem:na-quotient-action}, and write its block subgroups
+as $H_1,\ldots,H_r$. For any compatible local character $f$, put
+\[
+ \chi_i(h)=\exp(2\pi i f(h))\qquad(h\in H_i).
+\]
+Each $\chi_i$ is a character, and their restrictions agree on
+intersections because they come from the single function $f$.
+Lemma~\ref{lem:na-translations} produces a graph automorphism
+translating each block by $\chi_i$.
+
+The full quantum automorphism group is $\hG$ and $\G$ is perfect,
+so $G(X)=1$. The translation must therefore be the identity.
+Its restriction to every block is the identity only if $\chi_i=1$.
+The exponential map on $\mathbb Q/\Z$ is injective, so this means
+$f(h)=0$ for every $h\in H_i$. Varying $f$ proves $H_i\subseteq K(Q)$.
+
+Finally, in (i) the elements $q(g_i)$ generate $Q$, because $q$
+is onto. In (ii) the block subgroups generate $Q$, by faithfulness
+of the quotient action. Thus $K(Q)$ generates $Q$ in either case.
+\end{proof}
+
+There is an action statement behind part (ii), independent of any
+Frucht hypothesis: if a faithful $\widehat Q$-action is on an
+asymmetric graph, all its block subgroups must lie in $K(Q)$.
+Consequently $\langle K(Q)\rangle\ne Q$ forbids \emph{any}
+faithful action on an asymmetric graph. Proposition
+\ref{prop:pf-local-obstruction} uses perfectness of the source
+precisely to ensure that a Frucht realisation would be asymmetric.
+
+\begin{corollary}[The perfect CCT quotient obstruction]\label{cor:pf-cct-perfect}
+If a perfect discrete group $\G$ has a nonabelian finite CCT
+quotient $Q$, then $\G$ is not a homogeneous modular solution
+group and $\hG$ does not have the Frucht property. No finiteness
+assumption on $\G$ is required. Moreover, every faithful
+$\widehat Q$-action on a finite graph forces nontrivial classical symmetry.
+\end{corollary}
+
+\begin{proof}
+Put $Z=Z(Q)$. Fix a maximal abelian subgroup $A$ of $Q$ and a
+homomorphism $\chi:A/Z\to\mathbb Q/\Z$. Define
+\[
+ f(a)=\begin{cases}\chi(aZ),&a\in A,\\0,&a\notin A.\end{cases}
+\]
+On $A$ this is a homomorphism. If $B$ is any other maximal
+abelian subgroup, $A\cap B=Z$ by
+Lemma~\ref{lem:na-maximal-abelian}; on that intersection $\chi$
+vanishes. Therefore $f|_B=0$, which is also a homomorphism.
+Every commuting pair is contained in a maximal abelian subgroup,
+so $f$ is a compatible local character.
+
+Given $a\notin Z$, choose its unique maximal abelian overgroup
+$A$. The coset $aZ$ is nonidentity in the finite abelian group
+$A/Z$, so a character $\chi$ can be chosen with $\chi(aZ)\ne0$.
+The resulting $f$ detects $a$. Hence $K(Q)\subseteq Z$ and
+$\langle K(Q)\rangle\subseteq Z\ne Q$. Apply Proposition
+\ref{prop:pf-local-obstruction} and the following action observation.
+If an asymmetric graph admitted a faithful $\widehat Q$-action,
+all block subgroups would lie in $K(Q)\subseteq Z$, and could
+not generate the nonabelian group $Q$.
+\end{proof}
+
+Thus a nonabelian finite CCT quotient obstructs realisation whenever
+the source is finite or perfect. For finite sources the obstruction is an
+infinite-order lifted word. For perfect sources it is a character on commuting
+subgroups.
+\section{The smallest nonabelian Frucht dual}\label{sec:nonabelian-minimum}
+
+The least order of a nonabelian finite group $\G$ for which $\hG$ has
+the Frucht property is $32$. An example attaining this order is the
+Mermin--Peres solution group, the plus-type extraspecial group
+$2_+^{1+4}$. The same group is a smallest nonabelian finite homogeneous
+modular solution group.
+
+
+\subsection{Excluding the orders below thirty-two}
+
+The required small-order group-theoretic result is the following
+precise consequence of \cite[Corollary~2.6 and Proposition~2.7]{PolizziSabatino2022}:
+\begin{quote}
+Among nonabelian finite groups of order strictly less than $32$, the
+only group which is not CCT is $S_4$.
+\end{quote}
+The cited corollary restricts the possible orders of a non-CCT group
+of order at most $32$ to $24$ and $32$. The cited proposition says
+that the only non-CCT group of order $24$ is $S_4$. Together they give the stated exclusion below $32$.
+
+The exceptional group really is not CCT: $(1234)$ and $(12)(34)$
+both centralise the noncentral element $(13)(24)$, but do not commute
+with each other. This exception has already been dealt with by
+Corollary~\ref{cor:na-s4}.
+
+\begin{corollary}\label{cor:na-below32}
+No nonabelian finite group of order less than $32$ is a homogeneous
+modular solution group, and none of their duals has the Frucht property.
+\end{corollary}
+
+\begin{proof}
+For a CCT group, apply Theorem~\ref{thm:na-finite-cct} to the identity
+quotient. For $S_4$, the quotient $S_4\twoheadrightarrow S_3$ has a
+nonabelian CCT target: nonidentity centralisers in $S_3$ are cyclic
+of order two or three. The same theorem excludes a solution-group
+presentation of $S_4$. Its Frucht exclusion also follows from the
+more concrete Banica--McCarthy argument in Corollary~\ref{cor:na-s4}.
+\end{proof}
+
+\subsection{The homogeneous Mermin--Peres system}
+
+Write $M$ for the six-by-nine binary incidence matrix of the three rows
+and three columns of the magic square, and $b=(0,0,0,0,0,1)^{\mathsf T}$.
+The group of the signed square is the real two-qubit Pauli group
+\cite[Proposition~6.10 and Corollary~6.6]{ColadangeloStark}. In this
+convention the scalar subgroup is $\{I,-I\}$. The two real Pauli
+involutions on one qubit generate $D_8$. The two qubit factors
+commute and intersect in their common scalar subgroup, so their
+central product is $D_8\circ D_8=2_+^{1+4}$, of order $8^2/2=32$.
+
+To put this example in the convention of Definition~\ref{def:solution},
+use \cite[Lemma~5.4]{vdBRS2025}:
+\begin{equation}\label{eq:na-magic-matrix}
+ M^\sharp=\begin{pmatrix}M&\bbone+b&\bbone\\0&1&1\end{pmatrix}.
+\end{equation}
+The last row makes the two new involutions equal, say to $J$. The last
+column occurs in every original row, so $J$ commutes with every square
+generator. The two added entries cancel in a row with $b_k=0$ and leave
+one $J$ in the row with $b_k=1$. Conversely the central sign in the
+signed square satisfies these homogeneous relations. Thus
+$\Gamma_2(M^\sharp)$ is precisely the group just identified.
+\begin{theorem}\label{thm:na-minimum32}
+The least order of a nonabelian finite homogeneous modular solution
+group is $32$. The least order of a nonabelian finite group whose
+dual has the Frucht property is also $32$. Both minima are attained
+by the Mermin--Peres group $2_+^{1+4}$.
+\end{theorem}
+
+\begin{proof}
+The preceding homogenisation gives a nonabelian binary solution group of
+order $32$, and \cite[Corollary~5.5]{vdBRS2025} realises its dual on an
+ordinary graph. Corollary~\ref{cor:na-below32} excludes all smaller orders.
+\end{proof}
+\section{The smallest nontrivial perfect Frucht dual}\label{sec:perfect-minimum}
+
+A group $\G$ is \emph{perfect} if $[\G,\G]=\G$, or equivalently
+if its abelianisation is trivial. Equation
+\eqref{eq:na-classical-part} explains the relevance of this condition:
+if the full quantum automorphism group of a finite graph is the dual
+of a perfect group, the graph has no nonidentity classical automorphism.
+The aim of this section is to identify the least order of a nontrivial
+finite perfect example. It is $3420$, attained uniquely by
+$\operatorname{PSL}(2,19)$.
+The quotient obstructions account for the smaller perfect groups in
+Appendix~\ref{app:perfect-census}. Two further steps are needed:
+a restriction on the images of generators in $A_7$, and a proof that
+the binary system for $\operatorname{PSL}(2,19)$ presents that group.
+\subsection{Local characters for five simple quotients}
+
+The next five groups are not excluded merely by applying the CCT
+condition to the group itself. For these specific groups, explicit
+local characters give the needed stronger obstruction.
+Here $\operatorname{PSL}(2,q)$ denotes the group of determinant-one
+$2\times2$ matrices over the finite field $\mathbb F_q$, modulo
+its scalar matrices; $A_6$ is the group of even permutations of
+six letters. Only the five particular groups displayed below
+are needed.
+
+\begin{lemma}\label{lem:pf-five-quotients}
+For
+\[
+ Q=\operatorname{PSL}(2,7),\quad A_6,\quad
+ \operatorname{PSL}(2,11),\quad\operatorname{PSL}(2,13),\quad
+ \operatorname{PSL}(2,17),
+\]
+the set $K(Q)$ equals $\{1\}$.
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+It suffices to detect representatives of all nonidentity conjugacy classes.
+List the elements of $Q$ as $q_0=1,q_1,\ldots,q_{n-1}$. For a positive integer $d$, an
+array of residues $(v_0,\ldots,v_{n-1})$ defines
+\[
+ f(q_i)=\frac{v_i}{d}+\Z.
+\]
+It is a compatible local character exactly when
+\begin{equation}\label{eq:pf-array-test}
+ v_0=0,\qquad v_i+v_j-v_k\equiv0\pmod d
+ \quad\text{whenever }q_iq_j=q_jq_i=q_k.
+\end{equation}
+These are finite linear congruences. For each commuting pair the
+row has coefficients $1,1,-1$ at the indicated positions, with
+coincident positions collected. The rows with $q_i=q_j$ must not
+be discarded: they express $f(q_i^2)=2f(q_i)$.
+
+The files \texttt{group\_}\emph{n}\texttt{.json} give explicit
+permutation models and their element orderings. They are obtained
+from $\texttt{PerfectGroup(IsPermGroup,}n\texttt{,1)}$ in GAP
+4.12.1. Their orders and simplicity are checked in GAP. The short
+script \texttt{local\_models.g} also constructs isomorphisms from
+the supplied permutation models to both their catalogue entries
+and the named groups, using \texttt{PSL(2,q)} or
+\texttt{AlternatingGroup(6)}. Thus the name of a target is not
+inferred solely from its order. The files
+\texttt{local\_characters\_}\emph{n}\texttt{.json} give the arrays,
+their moduli and the conjugacy representatives they detect.
+
+The verification script reconstructs the permutation group generated
+by the supplied elements and checks that it has exactly the listed
+elements. It computes conjugacy classes and enumerates every pair
+$q_i,q_j$ with $i\le j$, testing commutativity by permutation
+multiplication. For every commuting pair it evaluates
+\eqref{eq:pf-array-test} for every supplied array. Thus it does not
+trust a previously supplied list of commuting pairs. All arithmetic
+is exact integer arithmetic; NumPy is used only to perform array
+indexing for permutations efficiently.
+
+The following table gives the results. The
+moduli are listed with multiplicity, one per supplied function.
+\begin{center}
+\small
+\begin{tabular}{lrrrrl}
+$Q$&$n$&Classes&Functions&Commuting pairs&Moduli\\\hline
+$\operatorname{PSL}(2,7)$&168&6&4&588&$4,4,3,7$\\
+$A_6$&360&7&5&1440&$4,4,3,3,5$\\
+$\operatorname{PSL}(2,11)$&660&8&6&2970&$2,2,3,5,11,11$\\
+$\operatorname{PSL}(2,13)$&1092&9&4&5460&$2,3,7,13$\\
+$\operatorname{PSL}(2,17)$&2448&11&4&14688&$8,8,9,17$
+\end{tabular}
+\end{center}
+The class counts include the identity class. The unordered commuting
+pair counts include equal elements and pairs containing the identity.
+
+For each nonidentity conjugacy-class representative, at least one
+array has a nonzero residue at its position. This suffices to prove
+the assertion for every group element. Indeed, if $f(a)\ne0$ and
+$a=xbx^{-1}$, the compatible local character
+$h\mapsto f(xhx^{-1})$ detects $b$. Equivalently, $K(Q)$ is a union
+of conjugacy classes. Thus no nonidentity conjugacy class meets
+$K(Q)$, proving $K(Q)=\{1\}$.
+\end{proof}
+
+The use of moduli larger than two has a simple explanation that
+does not involve a change of the solution-group problem. On a
+cyclic subgroup $\langle a\rangle$ of order four, the character
+$f(a)=\tfrac14+\Z$ detects $a^2$, since $f(a^2)=\tfrac12+\Z$.
+Every homomorphism from this cyclic group to $\Z_2$ kills $a^2$.
+Restricting the auxiliary character search to binary values would
+therefore miss some available detections. These functions are
+tools for obstructing a presentation over \emph{any} modulus.
+
+The \href{https://github.com/JPMcCarthy101/frucht-duals}{repository} contains the arrays for these five groups and five further checks. The command \texttt{python3 computations/verify\_local\_characters.py}
+checks the arrays on the explicit permutation models. The GAP script
+\texttt{computations/local\_models.g} identifies the five models above
+with the named simple groups.
+
+By Proposition~\ref{prop:pf-local-obstruction}, a perfect group
+with any one of these five quotients cannot be a homogeneous
+modular solution group or a Frucht dual. In particular the covers
+$3.A_6$ and $6.A_6$ are excluded via $A_6$. No assumption that
+arbitrary extensions of a negative example remain negative is used.
+
+\subsection{The involution system of van Dobben de Bruyn, Roberson and Schmidt}
+
+The remaining smaller simple quotient, $A_7$, needs a different
+argument. It will be useful first to recall the binary construction
+from \cite[Definition~6.1]{vdBRS2025}, retaining its notation for the
+indexing sets. For a finite group $Q$, put
+\[
+ O_2(Q)=\{a\in Q:a^2=1,\ a\ne1\},
+\]
+and let $T_2(Q)$ consist of the three-element sets
+$\{a,b,c\}\subseteq O_2(Q)$ whose elements commute and satisfy
+$abc=1$. Equivalently, each such set is
+$\{a,b,ab\}$ for distinct commuting involutions $a,b$.
+It is the set of nonidentity elements of a Klein four-subgroup.
+
+Define the incidence matrix
+\begin{equation}\label{eq:pf-incidence-system}
+ M_Q\in M_{|T_2(Q)|\times|O_2(Q)|}(\Z_2),
+ \qquad (M_Q)_{T,a}=\begin{cases}1,&a\in T,\\0,&a\notin T.
+ \end{cases}
+\end{equation}
+Thus its variables are $x_a$, $a\in O_2(Q)$, and its equations are
+$x_a+x_b+x_{ab}=0$ for the Klein triples. Denote its homogeneous
+solution group by
+\[
+ U_2(Q):=\Gamma_2(M_Q).
+\]
+This is the
+group written $\Gamma(M_Q,0)$ in \cite{vdBRS2025}. The generators
+here are denoted $g_a$, in accordance with Definition~\ref{def:solution}.
+
+\begin{lemma}\label{lem:pf-involution-presentation}
+The group $U_2(Q)$ has the presentation
+\begin{equation}\label{eq:pf-u2-presentation}
+ \left\langle g_a\ (a\in O_2(Q))\ \middle|\
+ g_a^2=1,\quad g_ag_bg_c=1\ (\{a,b,c\}\in T_2(Q))
+ \right\rangle,
+\end{equation}
+using any one ordering of each triple. The assignment $g_a\mapsto a$
+gives a homomorphism
+\[
+ p_Q:U_2(Q)\longrightarrow Q
+\]
+whose image is the subgroup generated by $O_2(Q)$.
+\end{lemma}
+
+\begin{proof}
+The presentation in Definition~\ref{def:solution} additionally
+lists pairwise commutators for generators in each row. Those
+commutators already follow from the relations displayed here.
+If involutions $x,y,z$ satisfy $xyz=1$, then $xy=z$ and
+$yx=(xy)^{-1}=z^{-1}=z$. Thus $x,y$ commute, and their product
+$z$ commutes with each of them. Conversely, the solution-group
+relations certainly imply the square and triple relations. The
+two presentations are therefore equivalent. This also shows that
+the choice of order in a triple makes no difference.
+
+The target elements $a$ satisfy every displayed relation, by the
+definition of $T_2(Q)$. The universal property gives $p_Q$, and
+its image is exactly the subgroup generated by their images.
+This is the canonical map of \cite[Corollary~6.3]{vdBRS2025}.
+\end{proof}
+
+For instance, when $Q=V_4=\{1,a,b,c\}$, the system has one
+equation $x_a+x_b+x_c=0$. The presentation eliminates $g_c=g_ag_b$
+and forces $g_a,g_b$ to commute, so $U_2(V_4)\cong V_4$.
+Such an identification is not automatic for other groups. The
+published result for $A_7$ is $U_2(A_7)\cong3.A_7$, not $A_7$.
+This difference will itself provide the obstruction for the quotient
+$A_7$.
+
+There is an earlier computation of the same $A_7$ presentation in
+the geometry literature: \cite[Proposition~6.2.1]{IS2002} attributes
+the identification $R(\mathcal I(A_7))=3\cdot A_7$ to Pasechnik.
+There all involutions and all Klein four-subgroups are used, so its
+point-line presentation is exactly \eqref{eq:pf-u2-presentation}.
+The following obstruction requires a further argument for
+\emph{all} modular presentations.
+
+\subsection{Restricting the allowable images in \texorpdfstring{$A_7$}{A7}}
+
+\begin{lemma}\label{lem:pf-a7-characters}
+Every element of $A_7$ other than the identity and the involutions
+is detected by a compatible local character. Consequently
+\[
+ K(A_7)\subseteq\{1\}\cup O_2(A_7).
+\]
+\end{lemma}
+
+\begin{proof}
+The possible nonidentity cycle types, ignoring fixed points, are
+\[
+ \begin{array}{c|l}
+ \text{order}&\text{cycle types}\\\hline
+ 2&(2)(2)\\
+ 3&(3),\ (3)(3)\\
+ 4&(4)(2)\\
+ 5&(5)\\
+ 6&(3)(2)(2)\\
+ 7&(7).
+ \end{array}
+\]
+This list is obtained by partitioning seven letters into disjoint
+cycles and retaining even permutations. The required constructions
+therefore concern only orders $3,4,5,6,7$.
+
+First recall an elementary fact about primary components. If $a$
+has finite order and $p$ is a prime, there is a unique decomposition
+within $\langle a\rangle$ into commuting elements
+$a=a_p a_{p'}$, where $a_p$ has $p$-power order and $a_{p'}$ has
+order coprime to $p$. To obtain it, write $|a|=p^e r$ with
+$p\nmid r$ and choose an exponent congruent to $1$ modulo $p^e$
+and $0$ modulo $r$; that power of $a$ is $a_p$. If $p\nmid|a|$,
+put $a_p=1$. For example, for an element of order six,
+$a_2=a^3$ and $a_3=a^4$.
+
+For commuting $a,b$, the subgroup $\langle a,b\rangle$ is finite
+abelian. Its $p$-primary and prime-to-$p$ subgroups give a direct
+product decomposition, so
+\begin{equation}\label{eq:pf-primary-product}
+ (ab)_p=a_p b_p.
+\end{equation}
+Therefore an additive function on commuting $p$-elements extends
+to a compatible local character on the whole group by evaluating
+it on $a_p$. No claim that $a\mapsto a_p$ is a homomorphism on a
+nonabelian group is needed.
+
+Consider the prime three. For each cyclic subgroup $C$ generated
+by a single $3$-cycle, choose independently a character
+$\chi_C:C\to\tfrac13\Z/\Z$. An element of $3$-power order in
+$A_7$ is either $1$, a single $3$-cycle, or a product of two disjoint
+$3$-cycles. Define $f_3(1)=0$ and, for its disjoint cycle
+decomposition, set
+\[
+ f_3(c_1\cdots c_k)=\sum_{j=1}^k\chi_{\langle c_j\rangle}(c_j),
+ \qquad k=1\text{ or }2.
+\]
+The disjoint cycles are unique up to order, so the definition is
+unambiguous.
+
+To verify additivity, let $x,y$ be commuting $3$-elements. The
+abelian $3$-group $B=\langle x,y\rangle$ acts on the seven letters.
+An orbit has size a power of three, by the orbit--stabiliser
+formula, and cannot have size nine. Thus its orbits have sizes
+one or three. On a three-point orbit the image is the cyclic
+group of order three, and the restrictions of $x,y,xy$ are powers
+of the same $3$-cycle. The character attached to that cyclic
+subgroup is additive. Summing over the orbits gives
+$f_3(xy)=f_3(x)+f_3(y)$. By \eqref{eq:pf-primary-product},
+$a\mapsto f_3(a_3)$ is a compatible local character on $A_7$.
+
+To detect a prescribed nonidentity $3$-element, choose a nonzero
+character on one of its cycle subgroups and choose the zero
+character on the other, if present. Thus its value does not
+cancel. An element of order six has a nonidentity $3$-primary
+component, so this construction also detects every such element.
+
+For $p=5$ or $7$, the centraliser in $A_7$ of an element of order
+$p$ is its cyclic subgroup $C$. In the order-five case a possible
+permutation of the two fixed letters is odd; in the order-seven
+case there are no fixed letters. Fix such a $C$ and a faithful
+character $\chi:C\to\tfrac1p\Z/\Z$. On $p$-elements set the
+function equal to $\chi$ on $C$ and zero outside $C$.
+
+Here is the additivity check, including the case where the product
+enters $C$. If $x,y$ commute and any one of $x,y,xy$ is a
+nonidentity element of $C$, then the other two commute with that
+element. They therefore lie in its centraliser $C$. Additivity
+then follows from $\chi$. If none of the three has a nonzero
+value, additivity is the equality $0+0=0$. Composing with the
+$p$-primary component gives a compatible local character detecting
+the prescribed order-five or order-seven element.
+
+Finally, an element $a$ of order four has type $(4)(2)(1)$.
+Its centraliser in $S_7$ consists of a power of the $4$-cycle and
+a power of the disjoint transposition. Such a permutation is
+even exactly when those two powers have the same parity. Hence
+$C_{A_7}(a)=\langle a\rangle=:C$, a cyclic group of order four.
+Choose $\chi:C\to\mathbb Q/\Z$ with $\chi(a)=\tfrac12+\Z$.
+Its value on $a^2$ is zero. Extend $\chi$ by zero to the other
+$2$-elements of $A_7$.
+
+For commuting $2$-elements $x,y$, if any of the three values on
+$x,y,xy$ is nonzero, the corresponding element is a generator
+of $C$ and has centraliser $C$. Thus $x,y$ both lie in $C$, where
+the function is additive. Otherwise all three values are zero.
+This proves additivity on commuting $2$-elements. Composing with
+$a\mapsto a_2$ gives the final required local character.
+\end{proof}
+
+The lemma has a specific consequence for a perfect solution group
+mapping onto $A_7$: every defining generator has image either $1$
+or an involution. For a Frucht realisation of a perfect group, it
+says that each abelian block subgroup of the quotient action has
+exponent at most two. In both situations it becomes possible to
+lift through the involution system $U_2(A_7)$.
+
+\begin{proposition}[The \texorpdfstring{$A_7$}{A7} quotient obstruction]
+\label{prop:pf-a7-obstruction}
+Let $\G$ be a finite perfect group admitting a quotient map onto
+$A_7$. If $\G$ is a homogeneous modular solution group, or if
+$\hG$ has the Frucht property, then $7560$ divides $|\G|$.
+In particular, $A_7$ and $2.A_7$ have neither property.
+\end{proposition}
+
+\begin{proof}
+The published input is that $U_2(A_7)$ is perfect and has order
+$7560$, and is identified with the triple cover $3.A_7$;
+see \cite[Theorem~6.6 and Remark~6.9]{vdBRS2025}. The precise
+properties of the canonical map needed here can be deduced from
+these two assertions, without assuming an unspecified property
+of a cover.
+
+The involutions generate $A_7$. Indeed, every $3$-cycle can be
+written as a product of two double transpositions by choosing two
+further letters; for example
+$(123)=((12)(45))((23)(45))$. Since $3$-cycles generate $A_7$,
+Lemma~\ref{lem:pf-involution-presentation} makes
+\[
+ p:U_2(A_7)\twoheadrightarrow A_7
+\]
+surjective. Its kernel $N$ has order $7560/2520=3$.
+
+This kernel is central. Conjugation on $N\cong\Z_3$ gives a
+homomorphism $U_2(A_7)\to\Aut(N)\cong\Z_2$. A homomorphism
+from a perfect group to an abelian group is trivial, so every
+element of $U_2(A_7)$ commutes with every element of $N$.
+The extension does not split. A group-homomorphic section
+$\sigma:A_7\to U_2(A_7)$ would have image disjoint from $N$,
+and every element would be a product of an element of $N$ and
+one of $\sigma(A_7)$. Centrality of $N$ would give
+\[
+ U_2(A_7)\cong N\times A_7.
+\]
+Projection onto $N$ would then be a nontrivial abelian quotient,
+contradicting perfectness of $U_2(A_7)$.
+
+Put $S=\{1\}\cup O_2(A_7)$ and define
+\[
+ \lambda(1)=1,\qquad \lambda(a)=g_a\quad(a\in O_2(A_7)).
+\]
+Then $p\lambda(a)=a$. The set $S$ is closed under inversion and
+products of commuting elements. To check the local product law
+for $\lambda$, there are only three cases. A product involving
+$1$ is immediate. If the two involutions are equal, their product
+and the product of their lifts are both $1$. If they are distinct
+and commute, they belong to the Klein triple $\{a,b,ab\}$ and
+the relation $g_ag_bg_{ab}=1$ gives
+$\lambda(a)\lambda(b)=\lambda(ab)$. Thus the hypotheses of
+Lemma~\ref{lem:na-local-lift} are all satisfied.
+
+Let $q:\G\twoheadrightarrow A_7$ be the prescribed quotient.
+Proposition~\ref{prop:pf-local-obstruction} and
+Lemma~\ref{lem:pf-a7-characters} put either the defining generator
+images, or the block subgroups of the induced action, inside $S$.
+The appropriate part of Lemma~\ref{lem:na-local-lift} gives
+$s:\G\to U_2(A_7)$ satisfying $ps=q$. For the Frucht case this
+can also be obtained by first using Corollary~\ref{cor:necessary}
+and applying the solution-group part of the argument.
+
+It remains to check that the lift is onto; this is not a general
+property of a lifted map. Let $L=s(\G)$. Since $p(L)=A_7$ and
+$N$ has prime order three, either $L\cap N=1$ or $N\subseteq L$.
+In the first case $p|_L$ is an isomorphism onto $A_7$, and its
+inverse followed by inclusion would be a section of $p$, already
+ruled out. In the second case, given $u\in U_2(A_7)$, choose
+$\ell\in L$ with $p(\ell)=p(u)$. Then
+$u\ell^{-1}\in N\subseteq L$, so $u\in L$. Hence
+$L=U_2(A_7)$ and $s$ is onto. Since $\G$ is finite, the order
+formula for this quotient map gives $7560\mid|\G|$.
+The orders of $A_7$ and $2.A_7$ are $2520$ and $5040$, respectively,
+so both are excluded.
+\end{proof}
+
+This is a lifting obstruction, not a conclusion obtained merely
+from the failure of the Frucht property for $A_7$. In fact the
+positive group $3.A_7$ has the excluded group $A_7$ as a quotient.
+The local restriction on allowable images and the nonexistence
+of a section are the two additional ingredients that make the
+order-divisibility conclusion possible.
+
+\subsection{Identifying the \texorpdfstring{$\operatorname{PSL}(2,19)$}{PSL(2,19)} solution group}
+
+For $Q=\operatorname{PSL}(2,19)$, van Dobben de Bruyn, Roberson and Schmidt
+computed that $U_2(Q)$ is perfect \cite[Remark~6.10]{vdBRS2025}.
+Its order can be determined from the same involution presentation.
+
+\begin{proposition}\label{prop:pf-psl219-identification}
+For $Q=\operatorname{PSL}(2,19)$, the canonical homomorphism
+\[
+ p_Q:U_2(Q)=\Gamma_2(M_Q)\longrightarrow Q
+\]
+is an isomorphism. In particular $\Gamma_2(M_Q)$ is a finite
+perfect group of order $3420$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The target $Q=\operatorname{SL}(2,\mathbb F_{19})/\{\pm I_2\}$ has order
+$19(19^2-1)/2=3420$. Testing for nonidentity elements whose square is the
+identity in this quotient gives $171$ involutions. The sets
+$\{a,b,ab\}$ for distinct commuting involutions $a,b$ give $285$ Klein
+triples, counting each triple once. Thus the original presentation in
+Lemma~\ref{lem:pf-involution-presentation} has $171$ named generators $g_a$,
+the $171$ square relations $g_a^2=1$, and one relation $g_ag_bg_{ab}=1$
+for each of the $285$ triples.
+
+Evaluation $g_a\mapsto a$ maps onto the subgroup generated by all the
+involutions of $Q$. This is a nontrivial normal subgroup of the simple
+group $Q$, so $p_Q$ is surjective.
+
+For the upper bound, enumerate the right cosets of the trivial subgroup
+using these $456$ relators \cite[Reference Manual, \S47.6]{GAP2022}.
+Starting at the identity, each new label represents the word read to
+reach it. A square relation reverses a generator step, and two sides
+of a Klein triangle determine the third. If the same generator at one
+label has two successors, their labels must be identified. These steps
+give equalities of words in $U_2(Q)$. The enumeration closes with
+$3420$ surviving labels and a transition for every generator at every
+label. Since the generators are involutions, every word can be read
+from the identity and equals the representative at its final label. Hence
+\begin{equation}\label{eq:pf-todd-upper-bound}
+  3420=|Q|\le |U_2(Q)|\le3420.
+\end{equation}
+The surjection is an isomorphism, and $U_2(Q)$ is perfect.
+\end{proof}
+
+The original enumeration is in \texttt{computations/psl219\_decisive.g}.
+Its recorded deductions can be replayed with
+\texttt{python3 computations/check\_gap\_trace.py}.
+
+\subsection{The final exclusions and the minimum}
+
+One elementary CCT verification completes the table. It is
+included to avoid importing a general classification of
+centralisers in projective linear groups.
+
+\begin{lemma}\label{lem:pf-psl28-cct}
+The group $\operatorname{PSL}(2,8)$ is CCT.
+\end{lemma}
+
+\begin{proof}
+In characteristic two, a scalar determinant-one matrix
+$aI_2$ has $a^2=1$, hence $a=1$. Therefore
+$\operatorname{PSL}(2,8)=\operatorname{SL}(2,\mathbb F_8)$,
+and every nonidentity element is a nonscalar $2\times2$ matrix.
+
+For any nonscalar matrix $A$ on a two-dimensional vector space,
+there is a vector $v$ for which $v,Av$ are linearly independent.
+Otherwise every line would be $A$-invariant; applying this to
+two basis vectors and their sum would force their eigenvalues
+to agree and make $A$ scalar. Now let $B$ commute with $A$.
+Write $Bv=\alpha v+\beta Av$. Then
+\[
+ B(Av)=A(Bv)=\alpha Av+\beta A^2v.
+\]
+Thus $B$ and $\alpha I+\beta A$ agree on the basis $v,Av$,
+and $B=\alpha I+\beta A$. All matrices commuting with $A$
+therefore lie in the commutative algebra $\mathbb F_8[A]$.
+In particular the group of determinant-one matrices commuting
+with $A$ is abelian. This applies to every nonidentity element,
+and proves the stated CCT condition.
+\end{proof}
+
+\begin{theorem}[The smallest nontrivial finite perfect example]
+\label{thm:pf-minimum3420}
+The least order of a nontrivial finite perfect homogeneous
+modular solution group is $3420$. Up to isomorphism, the unique
+group attaining this order is $\operatorname{PSL}(2,19)$, with
+the binary presentation $\Gamma_2(M_{\operatorname{PSL}(2,19)})$.
+
+The same group is the unique smallest nontrivial finite perfect
+group whose dual has the Frucht property. Equivalently, $3420$
+is the least order of a nontrivial finite group $\G$ for which
+$\hG$ is the full quantum automorphism group of a classically
+asymmetric finite graph.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:pf-psl219-identification} gives the finite
+perfect homogeneous binary solution group of order $3420$.
+The binary realisation theorem
+\cite[Theorem~5.2]{vdBRS2025} supplies a finite graph with its
+dual as full quantum automorphism group. The graph is
+classically asymmetric by \eqref{eq:na-classical-part}.
+
+For a smaller nontrivial perfect group, use its row in
+Table~\ref{tab:pf-census}. The $A_5$ and
+$\operatorname{PSL}(2,8)$ quotients are CCT, by
+\eqref{eq:pf-a5-centralisers} and Lemma~\ref{lem:pf-psl28-cct},
+so Corollary~\ref{cor:pf-cct-perfect} applies. For each of the
+five quotients in Lemma~\ref{lem:pf-five-quotients},
+$K(Q)=\{1\}$, so Proposition~\ref{prop:pf-local-obstruction}
+applies. The remaining row is $A_7$, excluded by
+Proposition~\ref{prop:pf-a7-obstruction}, since $7560$ does
+not divide $2520$. These arguments exclude both a homogeneous
+modular solution-group presentation and the Frucht property
+for every smaller class. The unique perfect catalogue entry
+at order $3420$ proves uniqueness at the minimum.
+
+Finally, for finite $\G$, equation
+\eqref{eq:na-classical-part} says that a full dual
+realisation is classically asymmetric if and only if
+$\G_{\mathrm{ab}}=1$, that is, if and only if $\G$ is perfect.
+This gives the last formulation.
+\end{proof}
+
+The positive example uses the binary graph realisation. The smaller
+classes are excluded for every modulus by the quotient arguments above.
+\section{Further examples and applications}\label{sec:further}
+
+\subsection{The Monster and three-point lines}
+
+Let $\mathcal S=(P,\mathcal L)$ be a finite incidence system with three
+distinct points on every line. Its universal representation group is
+\[
+ R(\mathcal S)=
+ \langle x_p\ (p\in P)\mid x_p^2=1,\quad x_px_qx_r=1\
+       (\{p,q,r\}\in\mathcal L)\rangle .
+\]
+On a line, $x_px_q=x_r=(x_px_q)^{-1}=x_qx_p$. Thus its three
+generators commute and the order chosen for that line is immaterial.
+If $M_{\mathcal S}$ is the line-by-point incidence matrix, this proves
+the identity of presentations
+\[
+ R(\mathcal S)=\Gamma_2(M_{\mathcal S}).
+\]
+In particular \cite[Corollary~5.5]{vdBRS2025} realises the dual of
+$R(\mathcal S)$ as the full quantum automorphism group of a finite
+ordinary graph. The realising graph is constructed from the binary
+system. It need not be the point graph or the incidence graph of
+$\mathcal S$.
+
+\begin{corollary}\label{cor:monster}
+There are classically asymmetric finite graphs with full quantum
+automorphism groups $\widehat{\mathbb M}$ and $\widehat{2\cdot\mathbb B}$,
+where $\mathbb M$ and $\mathbb B$ denote the Monster and Baby Monster.
+\end{corollary}
+\begin{proof}
+Take the point-line truncations of the respective $2$-local parabolic
+geometries. Ivanov, Pasechnik and Shpectorov identify their universal
+representation groups as $\mathbb M$ and $2\cdot\mathbb B$,
+respectively \cite{IPS1996} (also \cite[Theorem~7.1.3]{IS2002}).
+Apply the incidence-matrix construction
+above. Both groups are perfect, so the classical parts of their duals are trivial
+by \eqref{eq:na-classical-part}.
+\end{proof}
+
+Here is the incidence condition in the Monster case. The points are
+the $2$-central involutions, namely class $2B$, with centraliser of
+shape $2_+^{1+24}.\mathrm{Co}_1$. Put $Q(t)=O_2(C_{\mathbb M}(t))$,
+the largest normal $2$-subgroup of that centraliser. Three distinct
+points $t,u,v$ are a line precisely when $tuv=1$ and each point
+belongs to the other two points' groups $Q(\cdot)$
+\cite[\S7.1, preceding Lemma~7.1.1]{IS2002}. This selects the prescribed Klein four-subgroups.
+Only the lines of this geometry enter its defining presentation.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+Point-line system & Universal group & Identification\\\hline
+Petersen-type geometry of $J_4$ & $J_4$ & \cite{IS1997}\\
+All involutions and Klein triples of $M_{22}$ & $3\cdot M_{22}$ &
+ \cite[Prop.~6.3.5]{IS2002}\\
+$\mathrm{Co}_2$, class $2B$ and its pure Klein triples & $\mathrm{Co}_2$ &
+ \cite[Prop.~6.5.7]{IS2002}\\
+$\mathrm{Co}_1$, class $2A$ and its pure Klein triples & $\mathrm{Co}_1$ &
+ \cite[Prop.~6.6.3]{IS2002}
+\end{tabular}
+\end{center}
+Each row gives a further perfect Frucht dual. A pure Klein triple has
+all three involutions in the indicated class. In the $J_4$ geometry
+the point and line subgroups have orders two and four and their
+normalisers contain a Sylow $2$-subgroup. For the two central covers
+appearing here and in Corollary~\ref{cor:monster}, the conclusion
+concerns the cover itself.
+
+\subsection{Alternating groups}
+
+Write $\pi_n:U_2(A_n)\to A_n$ for the natural map. Van Dobben de Bruyn,
+Roberson and Schmidt proved perfectness for $n\ge7$, computed the
+groups for $n=7,8$, and asked whether $\pi_n$ is an isomorphism for
+every $n\ge8$ \cite[Theorem~6.7 and Remark~6.9]{vdBRS2025}. The local argument below needs only the degree-eight identification.
+There is also a short way to reproduce that base case. Of the $315$
+involutions of $A_8$, take the $15$ nonidentity elements of $E=V_4\times
+V_4$ acting on two disjoint four-sets, with the regular Klein group on
+each. Their named generators form a subgroup of order $16$: the Klein
+relations give the entire multiplication table of $E$, and evaluation
+maps onto $E$. Use these generators as subgroup generators in the
+original presentation with $1645$ Klein triples. The enumeration
+described in Appendix~\ref{app:perfect-census} closes on $1260$ cosets,
+giving $|U_2(A_8)|\le16\cdot1260=20160$. The natural map onto $A_8$
+attains this bound. Both the published calculation and the subgroup-index
+calculation are supplied in the repository.
+
+\begin{theorem}\label{thm:alternating}
+For every $n\ge8$, the natural map $\pi_n$ is an isomorphism. In
+particular $\widehat{A_n}$ is the full quantum automorphism group of
+a classically asymmetric finite graph.
+\end{theorem}
+\begin{proof}
+Write $A(B)$ for the even permutations supported on a set $B$ of
+eight letters. The presentation \eqref{eq:pf-u2-presentation} gives
+a homomorphism $U_2(A(B))\to U_2(A_n)$ sending each named involution
+to the generator with the same name. The computed group $U_2(A_8)$
+has order $|A_8|$ by \cite[Remark~6.9]{vdBRS2025}. Its natural map
+is onto, since double transpositions generate $A_8$ (their conjugacy
+class generates a nontrivial normal subgroup). Thus the natural map is
+invertible, also on relabelling the letters. Composing its inverse
+with the preceding homomorphism gives
+\[
+ s_B:A(B)\longrightarrow U_2(A_n),\qquad
+ s_B(t)=g_t\quad(t\text{ an involution in }A(B)).
+\]
+Its composite with $\pi_n$ is inclusion.
+
+Compose permutations from right to left. For $i=3,\dots,n$ let
+$a_i=(1\,2\,i)$. To lift it, choose two spare letters $e,f$ outside
+$\{1,2,i\}$ and set
+\[
+ h_i=g_{(1\,2)(e\,f)}\,g_{(2\,i)(e\,f)} .
+\]
+Any two choices of spare pair involve at most seven letters in total
+with $1,2,i$. Extend their union to an eight-set $B$. Both expressions
+equal $s_B(a_i)$, so $h_i$ is independent of the choice. In particular,
+on every eight-set containing $1,2,i$, the element $s_B(a_i)$ is $h_i$.
+
+Carmichael's presentation of $A_n$ on the $a_i$ has relators $a_i^3$
+and $(a_i a_j)^2$ for distinct $i,j$ \cite[\S48]{Carmichael}.
+An eight-set containing $1,2,i,j$ witnesses both relators for their
+lifts under $s_B$. Hence $a_i\mapsto h_i$ defines a homomorphism
+$s:A_n\to U_2(A_n)$ with $\pi_ns=\id$.
+
+It remains to show that $s$ reaches the named generators. For a
+double transposition $t$, choose an eight-set $B$ containing its
+support and $1,2$; these occupy at most six letters. The elements
+$a_i$ for $i\in B\setminus\{1,2\}$ generate $A(B)$, and $s$ and
+$s_B$ agree on all of them. Thus $s(t)=s_B(t)=g_t$.
+Any involution of $A_n$ is a product $t_1\cdots t_k$ of disjoint
+double transpositions, obtained by pairing its transpositions.
+For $j\ge2$ the prefix $t_1\cdots t_{j-1}$ and $t_j$ are distinct
+commuting involutions, so their Klein triple gives
+$g_{t_1\cdots t_j}=g_{t_1\cdots t_{j-1}}g_{t_j}$. Induction now
+puts every $g_t$ in the image of $s$ and gives $s\pi_n=\id$.
+The graph assertion follows from \cite[Corollary~5.5]{vdBRS2025}
+and perfectness.
+\end{proof}
+
+\subsection{An odd-order family}
+
+An odd-order group generated by involutions is trivial. Thus even the
+cyclic group of order three separates modular presentations from binary
+ones. Its dual, and that of the nine-element group in
+Figure~\ref{fig:z3-threevars}, are classical. The following systems
+give nonclassical finite examples at odd order.
+
+\begin{proposition}\label{prop:odd-extra}
+For every odd prime $p$, the extraspecial group of order $p^5$ and
+exponent $p$ has a homogeneous solution-group presentation over
+$\mathbb F_p$. In particular the dual of $3_+^{1+4}$, of dimension
+$243$, has the Frucht property and has no binary solution-group
+presentation on its group side.
+\end{proposition}
+\begin{proof}
+Use nine variables $a,b,c,d,u,v,r,s,w$ and the five rows
+\begin{equation}\label{eq:odd-five}
+ \begin{aligned}
+ a+c-u&=0, & b+d-v&=0,\\
+ a+d-r&=0, & b+c-s&=0,\\
+ u+v-w&=0. &&
+ \end{aligned}
+\end{equation}
+Use the same letters for the group generators. In a row $x+y-z=0$
+the generator $z$ is the product $xy$, with $[x,y]=1$.
+Conversely these two conditions imply all the row relations,
+including $z^p=1$ if $x^p=y^p=1$. Eliminating the five auxiliaries
+therefore gives precisely the presentation on $a,b,c,d$ with
+$p$th powers one, with $\langle a,b\rangle$ commuting elementwise
+with $\langle c,d\rangle$, and with $[ac,bd]=1$.
+
+Use $[x,y]=xyx^{-1}y^{-1}$ in this calculation. Cross commutation
+gives
+\[
+ 1=[ac,bd]=[a,b][c,d],\qquad z=[a,b]=[c,d]^{-1}.
+\]
+Thus $z$ belongs to both commuting factors. It is central and
+$z^p=[a^p,b]=1$. Every word collects to
+$a^i b^j c^k d^\ell z^h$, $0\le i,j,k,\ell,h<p$,
+which gives the upper bound $p^5$ in the universal group.
+
+For equality, give $\mathbb F_p^4\times\mathbb F_p$ the multiplication
+\[
+ (x,t)(y,s)=(x+y,t+s+x_1y_2-x_3y_4).
+\]
+Bilinearity gives associativity. The four standard basis vectors at
+height zero satisfy the reduced presentation. The commutator of the first two is $(0,1)$, and that of the last two is
+$(0,-1)$, so they generate all $p^5$ elements. This quotient meets
+the upper bound. Its commutator form on $\mathbb F_p^4$ is
+nondegenerate, hence the centre and the derived group both equal the
+last coordinate. All elements have $p$th power one because
+$\binom p2=0$ in $\mathbb F_p$. Its Frattini subgroup, generated by
+commutators and $p$th powers, is consequently the same central
+subgroup of order $p$. This identifies the extraspecial group and
+proves the graph assertion by Theorem~\ref{thm:sufficient}.
+\end{proof}
+
+The centre here is produced by a commutator. No variable is required
+to represent a prescribed nontrivial scalar in an inhomogeneous
+equation. This distinction matters in odd characteristic, where
+the proposed extension of the magic-square self-testing argument
+does not work \cite{ColadangeloStark}. There is also a different
+group attached to the same extraspecial group $E$: the colimit
+$N_2(E)$ of \eqref{eq:N2} maps onto $E$ with kernel of order $p$
+\cite[Theorem~3.8 and the extraspecial example]{Okay}. Equation
+\eqref{eq:odd-five} selects only five local relations; its group
+is $E$. In particular $243$ is an upper bound for the least odd order of
+a finite nonabelian homogeneous modular solution group. Whether it is the
+least such order remains open here.
+
+\section*{Origins, AI assistance and verification}\label{sec:origins}
+Banica and the author developed the orbital method for forcing classical
+graph symmetries \cite[\S\S5--6 and Proposition~8.1]{BanicaMcCarthy2021}.
+The author's notes in circulation on 6 November 2026 give his arguments
+for $A_4$ and $A_5$. His motivating examples also included nonabelian
+groups of order $pq$ and the obstruction from a quotient onto $A_5$. The stabiliser argument
+for $A_5$ is the starting point for the families of abelian subgroups in
+Section~\ref{sec:motivate}.
+
+The author asked for the cross-orbit Fourier product test, proposed the
+converse from a given graph, and suggested allowing other cyclic moduli
+and using a Frucht graph for each variable. By 9 November, work with
+ChatGPT had developed the intersection calculation, universal amalgam,
+multiplication-table system and the two inverse maps in the modular
+graph construction. The magic square and the published $3\cdot A_7$
+example supplied benchmarks for the two order questions.
+
+In the investigations of 21--27 November, ChatGPT developed the general
+central-amalgam and local-character proofs under the author's direction
+and carried out the finite-group calculations for the perfect minimum.
+The November records distinguish the initial projective-group tests from
+the later coset enumerations. In early December the investigation also
+connected the sporadic examples to published representation theorems
+and developed the alternating-group argument and the odd-prime construction.
+The 9 December revision completed the wider census with the
+$\operatorname{PSL}(2,23)$ calculation. The author directed the editorial
+review of 12 December. The accompanying \href{https://github.com/JPMcCarthy101/frucht-duals/blob/main/provenance/chronology.md}{chronology}
+records the available sources and the limits of the model information. The author's personal
+verification of the entire paper is ongoing.
+
+\section*{Acknowledgements}
+The author thanks Teo Banica for helpful discussions concerning this paper,
+and Simon Schmidt for pointing out the issue described in Section~3.1.
+
+\appendix
+
+\section{Census of perfect groups}\label{app:perfect-census}
+
+\subsection{The census needed for minimality}
+
+Every nontrivial finite perfect group has a nonabelian simple
+quotient. Indeed, choose a maximal proper normal subgroup $N$.
+The quotient by $N$ is simple. It is also perfect, since the
+image of a commutator subgroup is the commutator subgroup of
+the image. An abelian perfect group is trivial, so this nontrivial
+simple quotient is nonabelian. This observation explains why
+the quotient obstructions above can account for many different
+perfect groups at once.
+
+Completeness of the list of groups is a separate matter. The
+perfect-group catalogue of Holt--Plesken, with the subsequent
+work and verification described by Hulpke, is used for that
+purpose \cite{HoltPlesken1989,Hulpke2022,PerfGrpCatalogue}.
+In the range relevant here it is a complete list up to
+isomorphism. A catalogue identifier $(n,k)$ means the $k$-th
+perfect group of order $n$ in this catalogue, accessed in GAP
+as $\texttt{PerfectGroup(IsPermGroup,}n\texttt{,}k\texttt{)}$.
+It is not a SmallGrp identifier.
+
+\begin{lemma}[The census needed for minimality]\label{lem:pf-census}
+There are thirty nontrivial perfect isomorphism classes of order
+less than $3420$, occurring in twenty distinct orders. They are
+exactly the classes in Table~\ref{tab:pf-census}. There is one
+perfect isomorphism class of order $3420$.
+\end{lemma}
+
+\begin{proof}
+For each integer $2\le n\le3420$, read
+$\texttt{NumberPerfectGroups}(n)$ from the complete catalogue.
+Construct every entry indexed by
+$1\le k\le\texttt{NumberPerfectGroups}(n)$, and verify that its
+order is $n$ and its commutator subgroup is the whole group.
+For each entry, enumerate its normal subgroups and form the
+nontrivial simple quotients. The groups used here are concrete
+finite permutation groups, so these are calculations with exact
+permutations, rather than order guesses for arbitrary presentations.
+
+The script \texttt{census\_minimum.g} performs these operations
+and prints each identifier, its catalogue name and the orders
+of its nontrivial simple quotients. At each simple quotient
+order in Table~\ref{tab:pf-census}, the catalogue identifies the
+simple group uniquely; this gives the displayed group names.
+The output has thirty entries below $3420$ and exactly one
+at $3420$. Grouping those entries by the indicated quotient
+gives the table, including every catalogue index in every
+displayed range.
+
+The external classification is what makes this exhaustive.
+Checking that the listed groups exist and are perfect would
+not, on its own, prove that no other perfect groups have
+been omitted. The computation reads every catalogue entry
+in the entire order interval, rather than beginning with a
+list of familiar simple groups and selected covers.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{l >{\raggedright\arraybackslash}p{7.0cm} l r}
+Simple quotient&Perfect-catalogue identifiers $(n,k)$&Obstruction&Classes\\\hline
+$A_5$&$(60,1),(120,1),(960,1\text{--}2),$
+ $(1920,1\text{--}7),(3000,1)$&CCT&12\\
+$\operatorname{PSL}(2,7)$&$(168,1),(336,1),(1344,1\text{--}2),$
+ $(2688,1\text{--}3)$&Local characters&7\\
+$A_6$&$(360,1),(720,1),(1080,1),(2160,1)$&Local characters&4\\
+$\operatorname{PSL}(2,8)$&$(504,1)$&CCT&1\\
+$\operatorname{PSL}(2,11)$&$(660,1),(1320,1)$&Local characters&2\\
+$\operatorname{PSL}(2,13)$&$(1092,1),(2184,1)$&Local characters&2\\
+$\operatorname{PSL}(2,17)$&$(2448,1)$&Local characters&1\\
+$A_7$&$(2520,1)$&$A_7$ lift&1\\\hline
+&&&30
+\end{tabular}
+\caption{Every nontrivial perfect group of order below $3420$,
+counted once. An index range represents one isomorphism class per
+index. In particular $(1080,1)=3.A_6$ and $(2160,1)=6.A_6$.}
+\label{tab:pf-census}
+\end{table}
+
+For example, the seven different groups of order $1920$ are
+not being replaced by one representative of that order. Each
+has its own catalogue index and a quotient isomorphic to $A_5$,
+so the same proved obstruction applies separately to all seven.
+Similarly, identifying a quotient of order $360$ as $A_6$
+handles both $3.A_6$ and $6.A_6$, as well as the other entries
+in that row.
+
+
+\subsection{The remaining interval up to order $7560$}
+
+The same catalogue computation, extended over the closed range
+$2\le n\le7560$, gives $55$ isomorphism classes. Thirty occur below
+$3420$, and the unique class at $3420$ is positive. The remaining
+$24$ are listed individually below. The middle column gives the
+catalogue's structure string, using its own extension notation;
+the pair $(n,k)$ distinguishes even groups with similar descriptions.
+The accompanying CSV gives this information for all $55$ entries.
+
+\par\medskip
+\begingroup\small
+\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{r r l l}
+Order & $k$ & PerfGrp structure & Result and witness\\\hline
+
+3600 & 1 & \texttt{A5 x A5} & No, CCT quotient $A_5$\\
+3840 & 1 & \texttt{A5 ( 2\textasciicircum{}4 E 2\textasciicircum{}1 A ) C 2\textasciicircum{}1 I} & No, CCT quotient $A_5$\\
+3840 & 2 & \texttt{A5 ( 2\textasciicircum{}4 E 2\textasciicircum{}1 A ) C 2\textasciicircum{}1 II} & No, CCT quotient $A_5$\\
+3840 & 3 & \texttt{A5 2\textasciicircum{}4 E ( 2\textasciicircum{}1 x 2\textasciicircum{}1 )} & No, CCT quotient $A_5$\\
+3840 & 4 & \texttt{A5 2\textasciicircum{}4 E ( 2\textasciicircum{}1 x N 2\textasciicircum{}1 )} & No, CCT quotient $A_5$\\
+3840 & 5 & \texttt{A5 2\textasciicircum{}1 x ( 2\textasciicircum{}4 E 2\textasciicircum{}1 )} & No, CCT quotient $A_5$\\
+3840 & 6 & \texttt{A5 2\textasciicircum{}1 E 2\textasciicircum{}4 E 2\textasciicircum{}1} & No, CCT quotient $A_5$\\
+3840 & 7 & \texttt{A5 2\textasciicircum{}1 x ( 2\textasciicircum{}4' C 2\textasciicircum{}1 )} & No, CCT quotient $A_5$\\
+4080 & 1 & \texttt{L2(16)} & No, CCT\\
+4860 & 1 & \texttt{A5 3\textasciicircum{}4'} & No, CCT quotient $A_5$\\
+4860 & 2 & \texttt{A5 N 3\textasciicircum{}4'} & No, CCT quotient $A_5$\\
+4896 & 1 & \texttt{L2(17) 2\textasciicircum{}1 = SL(2,17)} & No, CCT\\
+5040 & 1 & \texttt{A7 2\textasciicircum{}1} & No, $A_7$ lift\\
+5376 & 1 & \texttt{L3(2) 2\textasciicircum{}1 x ( 2\textasciicircum{}3 E 2\textasciicircum{}1 )} & No, $K(\mathrm{PSL}(2,7))$\\
+5616 & 1 & \texttt{L3(3)} & Yes, trivial-subgroup index\\
+5760 & 1 & \texttt{A6 2\textasciicircum{}4} & No, $K(A_6)$\\
+6048 & 1 & \texttt{U3(3)} & No, $K(\mathrm{PSU}(3,3))$\\
+6072 & 1 & \texttt{L2(23)} & Yes, Klein subgroup index\\
+6840 & 1 & \texttt{L2(19) 2\textasciicircum{}1 = SL(2,19)} & No, CCT\\
+7200 & 1 & \texttt{A5 2\textasciicircum{}1 x A5} & No, CCT quotient $A_5$\\
+7200 & 2 & \texttt{( A5 N x A5 N ) 2\textasciicircum{}1} & No, CCT quotient $A_5$\\
+7500 & 1 & \texttt{A5 5\textasciicircum{}3} & No, CCT quotient $A_5$\\
+7500 & 2 & \texttt{A5 N 5\textasciicircum{}3} & No, CCT quotient $A_5$\\
+7560 & 1 & \texttt{A7 3\textasciicircum{}1} & Yes, $3\cdot A_7$\\
+\end{tabular}}\par
+\endgroup
+\medskip
+
+Here CCT applies to the indicated group or quotient.
+For $\mathrm{SL}(2,q)$ every noncentral matrix is nonscalar, so its
+centraliser is abelian by the cyclic-vector argument of
+Lemma~\ref{lem:pf-psl28-cct}. The same argument applies to
+$\mathrm{PSL}(2,16)=\mathrm{SL}(2,16)$. For the rows marked by $K$,
+the local characters on the indicated simple quotient give $K=\{1\}$.
+In particular the six local characters for $\mathrm{PSU}(3,3)$
+were checked on all $45360$ unordered commuting pairs (including
+equal pairs). The $2\cdot A_7$ row uses the necessary divisibility
+$7560\mid |\G|$ from Proposition~\ref{prop:pf-a7-obstruction}.
+The positive entry at order $7560$ is the published identification
+$U_2(A_7)=3\cdot A_7$ \cite[Proposition~6.2.1]{IS2002},
+also obtained in \cite[Theorem~6.6 and Remark~6.9]{vdBRS2025}.
+
+\begin{proposition}\label{rem:pf-psl33}
+For $Q=\operatorname{PSL}(3,3)$ the natural map $U_2(Q)\to Q$ is an
+isomorphism. In particular its dual has the Frucht property.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Here $\operatorname{PSL}(3,3)=\operatorname{SL}(3,3)$ since the only
+scalar of determinant one over $\mathbb F_3$ is the identity.
+Among its $5616$ matrices there are $117$ involutions and $234$ Klein
+triples. The involutions generate a nontrivial normal subgroup of the
+simple group $Q$, so evaluation is onto. For the other bound, enumerate
+cosets of the trivial subgroup with the $117$ squares and $234$ triple
+relators of \eqref{eq:pf-u2-presentation}. The triangle deductions
+described below finish with $5616$ cosets, giving $|U_2(Q)|\le5616$.
+The matrix input is produced by \texttt{computations/matrix33.py};
+the permutation input gives the same order. The isomorphism and the
+published binary realisation \cite[Corollary~5.5]{vdBRS2025} give the result.
+\end{proof}
+\begin{proposition}\label{prop:psl23}
+For $Q=\operatorname{PSL}(2,23)$ the natural map $U_2(Q)\to Q$ is an
+isomorphism. Consequently the nontrivial perfect groups of order at
+most $7560$ whose duals are Frucht are precisely
+$\operatorname{PSL}(2,19)$, $\operatorname{PSL}(3,3)$,
+$\operatorname{PSL}(2,23)$ and $3\cdot A_7$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+Enumerate the determinant-one matrices over $\mathbb F_{23}$ modulo
+sign as for $q=19$. This gives $6072$ elements, $253$ involutions and
+$506$ Klein triples. The involutions generate: their generated subgroup
+is normal and nontrivial in the simple target; the matrix script also
+checks generation directly. Evaluation therefore gives the lower bound
+$6072$. The binary incidence rank is $253$.
+
+For the upper bound take one triple $a,b,c$ and the subgroup $H$
+of $U_2(Q)$ generated by its three symbols. They commute, $g_c=g_ag_b$,
+and evaluation maps them onto a Klein group, so $|H|=4$. Enumerate
+right cosets of $H$ using just the $253$ square and $506$ triple
+relators. The following rules give an elementary implementation.
+At the base label the three subgroup generators are loops. A new
+label at a missing $g$-transition represents the old word followed by
+$g$. Each edge has its reverse, since $g^2=1$. If edges labelled
+$a,b$ leave a common vertex, their endpoints are joined by a
+$c$-edge for every defining triple $\{a,b,c\}$. If one generator
+from the same vertex reaches two labels, those labels represent
+the same coset; identify them and propagate all their transitions.
+Every operation preserves equality of the represented right cosets,
+including the transport of a whole row at an identification.
+
+The repository constructs the original presentation in
+\texttt{computations/matrix23.py} and gives two implementations of the enumeration,
+one in Python and one in C++. Each checks closure, inverse transitions
+and every relator. On the matrix input with the first Klein
+triple as subgroup they finish with $1518$ surviving labels. Every
+word has a path from the base label, hence $[U_2(Q):H]\le1518$.
+Thus $|U_2(Q)|\le4\cdot1518=6072$. A separate trivial-subgroup run
+on the matrix input closes at $6072$; a differently indexed input
+from the catalogue gives the same order. No matrix comparison is used
+to merge cosets. This proves the claimed identification and the binary
+realisation follows from \cite[Corollary~5.5]{vdBRS2025}.
+
+The catalogue accounts for all $55$ classes. The preceding table and
+Table~\ref{tab:pf-census} exclude $51$; each of the four remaining
+groups has the stated binary construction.
+\end{proof}
+
+\section{Classical and quantum Frucht theorems}\label{app:frucht-framework}
+
+\subsection{Classical and quantum actions}
+
+For an object $X$ of a locally small category $\mathcal C$, its
+invertible endomorphisms form $G(X)=\Aut_{\mathcal C}(X)$. A
+classical Frucht theorem describes which groups occur in this way
+for a specified class of objects. Finite graphs realise every
+finite group \cite{Frucht1939}; finite tournaments realise exactly
+the finite groups of odd order \cite{Moon1964}. The automorphism
+groups of finite trees form another restricted class
+\cite[Proposition~1.15]{Babai1995}.
+
+The category and object determine $G(X)$. A Woronowicz quantisation is
+in general non-canonical for these data. It requires a choice of algebra
+representing $X$, of structure to preserve and of a quantum action.
+Suppose the classical symmetries in question form a compact group
+$G(X)$ and act continuously on an assigned unital $\mathrm C^*$-algebra
+$B_X$. Denote the corresponding classical coaction by
+$\alpha_X^{\rm cl}:B_X\to B_X\otimes C(G(X))$. In the graph case
+this is fixed by the vertex action. In a general category even this
+assignment requires data, for example a functorial construction on
+isomorphisms with an appropriate topology.
+
+A choice of quantum symmetry for this data consists of a compact
+quantum group $G^{\mathfrak q}(X)$ and a continuous coaction
+$\alpha_X^{\mathfrak q}$ on $B_X$ whose coefficients generate
+$C(G^{\mathfrak q}(X))$. The choice includes a specified Hopf
+$\mathrm C^*$-isomorphism
+\[
+  \theta_X:C(G^{\mathfrak q}(X))_{\rm ab}\longrightarrow C(G(X))
+\]
+such that, writing $\pi_X$ for the quotient by the closed commutator
+ideal,
+\[
+  (\id_{B_X}\otimes\theta_X\pi_X)\alpha_X^{\mathfrak q}
+      =\alpha_X^{\rm cl}.
+\]
+These conditions recover both the classical subgroup and its action on the assigned algebra. They involve abelianising only the
+coefficient algebra of the quantum group. For example, an assigned
+noncommutative $B_X$ can still carry the recovered classical action.
+One also requires isomorphic objects to give isomorphic actions if
+the assignment is to be an invariant of objects up to isomorphism.
+
+For example, on $n\ge4$ isolated vertices both $S_n$ and $S_n^+$ act
+faithfully on $\mathbb C^n$ and recover the same classical permutation
+action on abelianising. The universal magic unitary gives $S_n^+$, which
+is infinite for $n\ge4$ \cite[\S1]{Bichon2008}. For specified data and
+a fixed universal problem, any two solutions are related by a unique
+isomorphism intertwining their actions.
+
+Relative to such a choice, a quantum Frucht theorem asks which
+compact quantum groups are isomorphic to $G^{\mathfrak q}(X)$.
+For finite ordinary graphs the next proposition verifies the two
+classical requirements. Replacing the vertex algebra and adjacency
+by data on a finite-dimensional noncommutative algebra gives a
+different realisation problem \cite{BrannanEtAl2025}.
+
+\subsection{Classical graph actions and their Woronowicz quantisation}\label{app:quantisation}
+
+
+Let $X$ be a finite graph with vertex set $V$, and let
+$B=C(V)=\bigoplus_{v\in V}\C\delta_v$. Write $G(X)$ for its
+classical automorphism group. The natural action of $G(X)$ on $V$
+induces a unital $*$-homomorphism
+\[
+  \alpha_{\mathrm{cl}}:B\longrightarrow B\otimes C(G(X)),
+  \qquad
+  \alpha_{\mathrm{cl}}(f)(v,\sigma)
+       =f(\sigma^{-1}v).
+\]
+All continuity questions are automatic because $V$ and $G(X)$
+are finite. The action law gives
+$(\alpha_{\mathrm{cl}}\otimes\mathrm{id})\alpha_{\mathrm{cl}}
+=(\mathrm{id}\otimes\Delta)\alpha_{\mathrm{cl}}$.
+Equivalently, if $u^{\mathrm{cl}}_{vw}\in C(G(X))$ is the
+characteristic function of
+$\{\sigma\in G(X):\sigma(w)=v\}$, then
+\[
+  \alpha_{\mathrm{cl}}(\delta_w)
+       =\sum_{v\in V}\delta_v\otimes u^{\mathrm{cl}}_{vw}.
+\]
+The matrix $u^{\mathrm{cl}}$ is a magic unitary that commutes
+with the adjacency matrix $d$ of $X$.
+
+For $G^+(X)$ the universal relations and coproduct were given in
+Section~\ref{sec:preliminaries}. Its coaction on the vertex algebra is
+\[
+  \alpha_+:B\longrightarrow B\otimes C(G^+(X)),
+  \qquad
+  \alpha_+(\delta_w)=\sum_{v\in V}\delta_v\otimes u_{vw}.
+\]
+The magic relations give that $\alpha_+$ is a unital
+$*$-homomorphism, while the coproduct formula gives the
+coaction identity. Since the coefficients of $u$ generate
+$C(G^+(X))$, this coaction is faithful in the usual
+coefficient-generation sense.
+
+\begin{proposition}[Classical quotient of graph quantum symmetries]
+\label{prop:classical-quotient}
+For every finite graph $X$, the abelianisation of
+$C(G^+(X))$ is canonically isomorphic to $C(G(X))$. Under the
+canonical quotient map
+\[
+  \pi_{\mathrm{ab}}:C(G^+(X))\longrightarrow C(G(X)),
+\]
+the quantum coaction reduces to the classical one:
+\[
+  (\mathrm{id}_B\otimes\pi_{\mathrm{ab}})\alpha_+
+       =\alpha_{\mathrm{cl}}.
+\]
+\end{proposition}
+\begin{proof}
+The functions $u^{\mathrm{cl}}_{vw}$ satisfy the universal
+magic and adjacency relations, so there is a surjective
+$*$-homomorphism from $C(G^+(X))$ onto $C(G(X))$. It factors
+through the abelianisation. Conversely, every character of
+the commutative universal quotient evaluates the generators
+to a scalar magic unitary, hence to a permutation matrix.
+The adjacency relation forces the corresponding permutation
+to lie in $G(X)$. Thus the spectrum of the abelianisation
+is exactly $G(X)$, and the induced map is an isomorphism.
+The identity of coactions follows by evaluating both sides
+on each basis projection $\delta_w$.
+\end{proof}
+
+Thus the abelianisation recovers the classical action on the chosen
+vertex algebra as well as the classical group.
+\begin{thebibliography}{99}
+\bibitem{Okay}
+C.~Okay, \emph{Colimits of abelian groups}, J. Algebra
+\textbf{443} (2015), 1--12. \url{https://doi.org/10.1016/j.jalgebra.2015.07.018}.
+
+\bibitem{IPS1996}
+A.~A.~Ivanov, D.~V.~Pasechnik and S.~V.~Shpectorov,
+\emph{Non-abelian representations of some sporadic geometries},
+J. Algebra \textbf{181} (1996), 523--557.
+\url{https://doi.org/10.1006/jabr.1996.0132}.
+
+\bibitem{IS1997}
+A.~A.~Ivanov and S.~V.~Shpectorov, \emph{The universal nonabelian
+representation of the Petersen type geometry related to $J_4$},
+J. Algebra \textbf{191} (1997), 541--567.
+\url{https://doi.org/10.1006/jabr.1996.6974}.
+
+\bibitem{IS2002}
+A.~A.~Ivanov and S.~V.~Shpectorov, \emph{Geometry of Sporadic Groups,
+II. Representations and Amalgams}, Cambridge University Press, 2002.
+
+\bibitem{Carmichael}
+R.~D.~Carmichael, \emph{Introduction to the Theory of Groups of
+Finite Order}, Ginn, Boston, 1937, \S48.
+
+\bibitem{ColadangeloStark}
+A.~Coladangelo and J.~Stark, \emph{Robust self-testing for linear
+constraint system games}, arXiv:1709.09267v2 (2019).
+\url{https://arxiv.org/abs/1709.09267}.
+
+\bibitem{Verdon}
+D.~Verdon, \emph{Algebraic quantum structures for reference frame-independent
+quantum teleportation and pseudo-telepathy}, DPhil thesis,
+University of Oxford, 2018, \S7.5.
+\url{https://ora.ox.ac.uk/objects/uuid:f8383810-21ff-4451-9567-122b35b4440d}.
+
+\bibitem{SlofstraZhang}
+W.~Slofstra and L.-M.~Zhang, \emph{Operator solutions of linear
+systems and small cancellation}, arXiv:2412.10305.
+\url{https://arxiv.org/abs/2412.10305}.
+
+\bibitem{Frucht1939}
+R.~Frucht,
+\emph{Herstellung von Graphen mit vorgegebener abstrakter Gruppe},
+Compositio Math. \textbf{6} (1939), 239--250.
+\url{https://www.numdam.org/item/CM_1939__6__239_0/}.
+
+\bibitem{BrannanEtAl2025}
+M.~Brannan, D.~Gromada, J.~Matsuda, A.~Skalski and M.~Wasilewski,
+\emph{A quantum Frucht's theorem and quantum automorphisms of quantum Cayley graphs},
+Proc. London Math. Soc. \textbf{131} (2025), e70102.
+\url{https://doi.org/10.1112/plms.70102}.
+
+
+\bibitem{BanicaMcCarthy2021}
+T.~Banica and J.~P.~McCarthy,
+\emph{The Frucht property in the quantum group setting},
+Glasgow Math. J. \textbf{64} (2022), 603--633, doi:\href{https://doi.org/10.1017/S0017089521000380}{10.1017/S0017089521000380}.
+
+\bibitem{Bichon2008}
+J. Bichon,
+\emph{Algebraic quantum permutation groups},
+Asian-Eur. J. Math. \textbf{1} (2008), no. 1, 1--13.
+\url{https://arxiv.org/abs/0710.1521}.
+
+\bibitem{RobersonSchmidt2022}
+D.~E.~Roberson and S.~Schmidt,
+\emph{Solution group representations as quantum symmetries of graphs},
+J. London Math. Soc. \textbf{106} (2022), 3379--3410, doi:\href{https://doi.org/10.1112/jlms.12664}{10.1112/jlms.12664}.
+
+\bibitem{vdBRS2025}
+J.~van Dobben de Bruyn, D.~E.~Roberson and S.~Schmidt,
+\emph{Asymmetric graphs with quantum symmetry},
+Proc. London Math. Soc. \textbf{131} (2025), e70098,
+doi:\href{https://doi.org/10.1112/plms.70098}{10.1112/plms.70098}.
+\bibitem{Babai1995}
+L.~Babai,
+Automorphism groups, isomorphism, reconstruction,
+in \emph{Handbook of Combinatorics}, Vol.~2,
+R.~L.~Graham, M.~Gr\"otschel and L.~Lov\'asz (eds.),
+North-Holland, Amsterdam, 1995, pp.~1447--1540.
+
+\bibitem{Moon1964}
+J.~W.~Moon,
+Tournaments with a given automorphism group,
+\emph{Canadian Journal of Mathematics} \textbf{16}
+(1964), 485--489.
+
+\bibitem{PolizziSabatino2022}
+F.~Polizzi and P.~Sabatino,
+\emph{Extra-special quotients of surface braid groups and double Kodaira
+fibrations with small signature},
+Geom. Dedicata \textbf{216} (2022), article~65.
+\url{https://doi.org/10.1007/s10711-022-00720-8}.
+
+\bibitem{Serre1980Trees}
+J.-P.~Serre,
+\emph{Trees}, translated from the French by J.~Stillwell,
+Springer-Verlag, Berlin--New York, 1980.
+
+\bibitem{HoltPlesken1989}
+D.~F.~Holt and W.~Plesken,
+\emph{Perfect Groups}, with an appendix by W.~Hanrath,
+Oxford Mathematical Monographs, Clarendon Press, Oxford University
+Press, 1989.
+
+\bibitem{Hulpke2022}
+A.~Hulpke,
+\emph{The perfect groups of order up to two million},
+Math. Comp. \textbf{91} (2022), no.~334, 1007--1017.
+\url{https://doi.org/10.1090/mcom/3684}.
+
+\bibitem{GAP2022}
+The GAP Group,
+\emph{GAP---Groups, Algorithms, and Programming}, version~4.12.1, 2022.
+\url{https://www.gap-system.org/}.
+Reference Manual, Section~47.6 (coset enumeration),
+\url{https://docs.gap-system.org/doc/ref/chap47.html}.
+
+\bibitem{PerfGrpCatalogue}
+The GAP Perfect Groups Library,
+\emph{The perfect groups catalogue}, documentation, Section~1.1.
+\url{https://gap-packages.github.io/perfgrp/doc/chap1.html}.
+The computations in this section use the catalogue included in
+GAP~4.12.1, whose identifiers are retained in PerfGrp.
+
+\end{thebibliography}
+\end{document}

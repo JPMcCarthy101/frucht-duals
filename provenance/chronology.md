@@ -1,6 +1,6 @@
 # Origins, AI assistance and verification
 
-This is the working attribution record for manuscript v7, 12 December 2026. A dated entry gives the stage documented by the source. It does not assert a date of first discovery or individual human sign-off on a theorem.
+This is the attribution record accompanying manuscript v8, 12 December 2026. A dated entry gives the stage documented by the source. It does not assert a date of first discovery or individual human sign-off on a theorem.
 
 | Recorded stage | Development and contribution | Evidence |
 |---|---|---|
@@ -13,6 +13,7 @@ This is the working attribution record for manuscript v7, 12 December 2026. A da
 | Early December and 9 December | AI-assisted work linked the sporadic examples to published universal-representation theorems and developed the alternating-group argument from the published $A_8$ base case and the odd-prime extraspecial construction. The 9 December v5 consolidation documented those proofs, rechecked upper bounds and completed the wider census by the PSL(2,23) index calculation. | The v5 manuscript, its supporting calculations and the 9 December targeted-revision report. The sporadic identifications and $A_8$ base case are credited to their original authors. |
 | 12 December | McCarthy directed the editorial consolidation and the communication of his verification status. In v6 ChatGPT revised the exposition, checked the cited results and the earlier proofs, and replayed and reran the computations described in the verification record. | The author's dated v6 revision commission and the v6 run records. |
 | 12 December, v7 | McCarthy requested a final editorial revision. The shorter proof for PSL(2,19) uses the same presentation and enumeration. | The v7 editorial commission and manuscript, §8.4. |
+| 12 December, v8 | McCarthy requested a final editorial revision to the abstract, acknowledgements, preliminary conventions, attribution to the earlier binary work and the finite abelian illustration. ChatGPT implemented the changes and added links to the repository. No new computational mathematics was commissioned. The Appendix A table formatting was subsequently adjusted for Hexagon compilation without changing the entries or mathematical content. | The final editorial instructions and corrected v8 manuscript. |
 
 ## Model information
 
